@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#022C22">
-<title>MVP MARKET – Boutique en ligne Cameroun et Émirats arabes unis</title>
-<meta name="description" content="Découvrez MVP MARKET : mode, beauté, électronique, maison et sport au Cameroun et aux Émirats arabes unis. Consultez le catalogue et commandez en ligne.">
+<title>MVP MARKET – Online Shopping in Cameroon and the United Arab Emirates</title>
+<meta name="description" content="Discover MVP MARKET: fashion, beauty, electronics, home and sports in Cameroon and the United Arab Emirates. Browse the catalogue and shop online.">
 <meta name="google-site-verification" content="xWzAqydaNbTCWSoAlNy-i6TZVDWQ8iudtUMVEnmIx30" />
 <link rel="icon" type="image/png" href="9AF6DD14-81F9-4DCD-BBF1-B599AC448D48.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -312,213 +312,213 @@ footer p{margin:6px 0;color:#d5dfd5;font-size:13px}
 <header>
 <div class="header-wrap">
 <div class="controls">
-<label class="market"><span data-t="country">Pays</span>
-<select id="market" aria-label="Pays / Country"><option value="CM">🇨🇲 Cameroun · FCFA</option><option value="AE">🇦🇪 Émirats arabes unis · AED</option></select>
+<label class="market"><span data-t="country">Country</span>
+<select id="market" aria-label="Country"><option value="CM">🇨🇲 Cameroon · FCFA</option><option value="AE">🇦🇪 United Arab Emirates · AED</option></select>
 </label>
-<div class="language"><button id="fr" type="button">FR</button><button id="en" type="button">EN</button></div>
+<div class="language"><button id="en" class="active" type="button" aria-pressed="true">EN</button><button id="fr" type="button" aria-pressed="false">FR</button></div>
 </div>
 <div class="line">
-<div class="brand"><img src="9AF6DD14-81F9-4DCD-BBF1-B599AC448D48.png" alt="Logo MVP MARKET"><div><h1>MVP MARKET</h1><small data-t="slogan">Achetez local, vendez partout.</small></div></div>
-<input id="search" data-ph="search" placeholder="Rechercher un produit…" type="search" aria-label="Search / Rechercher">
-<button id="cartBtn" type="button">Panier (0)</button>
+<div class="brand"><img src="9AF6DD14-81F9-4DCD-BBF1-B599AC448D48.png" alt="Logo MVP MARKET"><div><h1>MVP MARKET</h1><small data-t="slogan">Shop locally, sell globally.</small></div></div>
+<input id="search" data-ph="search" placeholder="Search for a product…" type="search" aria-label="Search / Rechercher">
+<button id="cartBtn" type="button">Cart (0)</button>
 </div>
 <div class="site-links"><div class="pwa-control" id="pwaControl" hidden>
-<button type="button" id="pwaInstall" aria-controls="pwaHelp" aria-expanded="false">Installer l’application</button>
+<button type="button" id="pwaInstall" aria-controls="pwaHelp" aria-expanded="false">Install the app</button>
 <p id="pwaHelp" role="status" hidden></p>
 </div>
 
-<div class="biz-nav" aria-label="MVP MARKET"><a href="#about" data-biz-link data-t="bizAbout">À propos</a><a href="#partners" data-biz-link data-t="bizPartners">Devenir partenaire</a><a href="#policies" data-biz-link data-t="bizPolicies">Livraison et retours</a><a href="#business-contact" data-biz-link data-t="bizContact">Contact professionnel</a></div>
+<div class="biz-nav" aria-label="MVP MARKET"><a href="#about" data-biz-link data-t="bizAbout">About us</a><a href="#partners" data-biz-link data-t="bizPartners">Become a partner</a><a href="#policies" data-biz-link data-t="bizPolicies">Delivery &amp; returns</a><a href="#business-contact" data-biz-link data-t="bizContact">Business enquiries</a></div>
 </div></div>
 </header>
 <div id="roles">
-<button data-role="buyer" class="active" data-t="buyer">Acheteur</button>
-<button data-role="account" data-t="account">Mon compte</button>
-<button data-role="vendor" data-t="seller" hidden>Vendeur</button>
+<button data-role="buyer" class="active" data-t="buyer">Buyer</button>
+<button data-role="account" data-t="account">My account</button>
+<button data-role="vendor" data-t="seller" hidden>Seller</button>
 <button data-role="admin" data-t="admin" hidden>Administration</button>
 </div>
 <nav id="nav" aria-label="Categories"></nav>
 <section class="hero" id="hero">
 <div class="hero-copy">
-<small id="welcome">BIENVENUE SUR MVP MARKET</small>
-<h2 data-t="hero">Le monde à portée de main.</h2>
-<p data-t="heroDesc">Découvrez notre sélection de mode, sport, beauté et technologie.</p>
-<div class="biz-hero-actions"><button id="discover" data-t="discover">Découvrir les produits</button><a href="#partners" data-biz-link data-t="bizPartners" class="biz-secondary">Devenir partenaire</a></div>
+<small id="welcome">WELCOME TO MVP MARKET</small>
+<h2 data-t="hero">Discover a world of choice.</h2>
+<p data-t="heroDesc">Discover our selection of fashion, sports, beauty and technology.</p>
+<div class="biz-hero-actions"><button id="discover" data-t="discover">Discover products</button><a href="#partners" data-biz-link data-t="bizPartners" class="biz-secondary">Become a partner</a></div>
 </div>
 <div id="heroVisual" class="hero-visual hero-fallback"><img id="heroPhoto" src="9AF6DD14-81F9-4DCD-BBF1-B599AC448D48.png" alt="Logo MVP MARKET"><div id="heroProduct" class="hero-product" hidden><span id="heroName"></span><span id="heroPrice"></span></div></div>
 </section>
 <main>
-<p id="catalogNotice" class="notice" data-t="notice">Commandez en ligne. Choisissez votre ville et votre mode de paiement.</p>
-<h2 id="heading">Notre sélection</h2>
+<p id="catalogNotice" class="notice" data-t="notice">Order online. Choose your city to calculate fees and select your payment method.</p>
+<h2 id="heading">Our selection</h2>
 <p id="catalogStatus" class="status" role="status" hidden></p>
 <div id="catalog" class="grid"></div>
 <section class="panel" id="cart" hidden>
-<h2 data-t="myCart">Mon panier</h2>
+<h2 data-t="myCart">My cart</h2>
 <p id="cartCountry" class="muted"></p><div id="items"></div><h3 id="total"></h3>
-<label><span data-t="deliveryCity">Ville de livraison</span><select id="deliveryZone" required></select></label>
+<label><span data-t="deliveryCity">Delivery city</span><select id="deliveryZone" required></select></label>
 <p id="deliveryZoneNote" class="muted" role="status"></p>
-<button id="retryZones" type="button" data-t="refresh" hidden>Actualiser</button>
+<button id="retryZones" type="button" data-t="refresh" hidden>Refresh</button>
 <div id="deliverySummary" class="checkout-summary">
- <div class="amount-line"><span data-t="subtotal">Sous-total articles</span><strong id="quoteSubtotal"></strong></div>
- <div class="amount-line"><span data-t="deliveryFee">Frais de livraison</span><strong id="quoteFee"></strong></div>
- <div class="amount-line amount-final"><span data-t="customerTotal">Total à payer</span><strong id="quoteTotal"></strong></div>
+ <div class="amount-line"><span data-t="subtotal">Item subtotal</span><strong id="quoteSubtotal"></strong></div>
+ <div class="amount-line"><span data-t="deliveryFee">Delivery fee</span><strong id="quoteFee"></strong></div>
+ <div class="amount-line amount-final"><span data-t="customerTotal">Total due</span><strong id="quoteTotal"></strong></div>
 </div>
-<label><span data-t="payment">Mode de paiement</span><select id="payment" aria-describedby="paymentHelp"><option value="Paiement à la livraison">Paiement à la livraison</option></select></label>
+<label><span data-t="payment">Payment method</span><select id="payment" aria-describedby="paymentHelp"><option value="Paiement à la livraison">Cash on delivery</option></select></label>
 <p id="paymentHelp" class="notice" role="status"></p>
-<button id="checkout" data-t="checkout">Passer commande</button>
+<button id="checkout" data-t="checkout">Place order</button>
 <form id="delivery" hidden>
-<h3 data-t="delivery">Informations de livraison</h3>
-<input name="name" data-ph="fullName" placeholder="Nom complet" required maxlength="100" autocomplete="name">
+<h3 data-t="delivery">Delivery information</h3>
+<input name="name" data-ph="fullName" placeholder="Full name" required maxlength="100" autocomplete="name">
 <input name="phone" id="phone" type="tel" required maxlength="25" autocomplete="tel">
 <p id="deliveryCityConfirmed" class="muted"></p>
-<input name="address" data-ph="address" placeholder="Quartier et adresse" required maxlength="250" autocomplete="street-address">
-<button id="confirmOrderBtn" type="submit" data-t="confirmOrder">Confirmer la commande</button>
+<input name="address" data-ph="address" placeholder="Area and address" required maxlength="250" autocomplete="street-address">
+<button id="confirmOrderBtn" type="submit" data-t="confirmOrder">Confirm order</button>
 </form>
 <p id="checkoutStatus" class="status" role="status"></p>
-<a id="orderWhatsApp" hidden target="_blank" rel="noopener noreferrer" data-t="sendOrder">Envoyer la référence sur WhatsApp</a>
+<a id="orderWhatsApp" hidden target="_blank" rel="noopener noreferrer" data-t="sendOrder">Send reference on WhatsApp</a>
 </section>
 <section class="panel" id="account" hidden>
-<h2 data-t="account">Mon compte</h2>
+<h2 data-t="account">My account</h2>
 <form id="login">
 <input name="email" type="email" placeholder="Email" data-ph="email" required autocomplete="email">
-<input name="password" type="password" data-ph="password" placeholder="Mot de passe" minlength="6" required autocomplete="current-password">
-<button type="submit" data-t="signIn">Connexion</button>
-<button type="button" id="signup" data-t="signUp">Créer un compte</button>
+<input name="password" type="password" data-ph="password" placeholder="Password (minimum 6 characters)" minlength="6" required autocomplete="current-password">
+<button type="submit" data-t="signIn">Sign in</button>
+<button type="button" id="signup" data-t="signUp">Create an account</button>
 </form>
-<p id="guestNote" class="muted" hidden data-t="guestNote">Vous pouvez commander sans compte. Vos commandes invité restent liées à cette session; si vous changez de compte, elles ne seront pas automatiquement transférées.</p>
+<p id="guestNote" class="muted" hidden data-t="guestNote">You can order without an account. Guest orders are tied to this session and will not automatically transfer if you switch accounts.</p>
 <p id="authStatus" class="status" role="status"></p>
-<button id="logout" data-t="signOut" hidden>Déconnexion</button>
+<button id="logout" data-t="signOut" hidden>Sign out</button>
 </section>
 <section class="panel" id="vendor" hidden>
-<h2 data-t="sellerArea">Espace vendeur</h2>
+<h2 data-t="sellerArea">Seller area</h2>
 <p id="sellerCountry" class="notice"></p>
-<div id="shopGuest" class="notice" hidden><p data-t="sellerLogin">Connectez-vous avec un compte email pour créer votre boutique.</p><button type="button" id="sellerLoginBtn" data-t="signIn">Connexion</button></div>
+<div id="shopGuest" class="notice" hidden><p data-t="sellerLogin">Sign in with an email account to create your shop.</p><button type="button" id="sellerLoginBtn" data-t="signIn">Sign in</button></div>
 <div id="shopPanel" hidden>
  <div id="shopIdentity"></div>
  <p id="shopStatus" class="status" role="status"></p>
  <form id="shopForm" hidden>
-  <h3 id="shopFormTitle">Créer ma boutique</h3>
-  <label><span data-t="shopName">Nom commercial</span><input name="shop_name" required maxlength="100" autocomplete="organization"></label>
-  <label><span data-t="description">Description</span><textarea name="description" maxlength="500"></textarea></label>
-  <label><span data-t="shopPhone">Téléphone professionnel</span><input name="phone" type="tel" maxlength="25" autocomplete="tel"></label>
-  <label><span data-t="logoUrl">Lien HTTPS du logo (facultatif)</span><input name="logo_url" type="url" maxlength="1000" placeholder="https://..."></label>
-  <button type="submit" id="saveShop">Demander la validation</button>
+  <h3 id="shopFormTitle">Create my shop</h3>
+  <label><span data-t="shopName">Business name</span><input name="shop_name" required maxlength="100" autocomplete="organization"></label>
+  <label><span data-t="description">Product description</span><textarea name="description" maxlength="500"></textarea></label>
+  <label><span data-t="shopPhone">Business phone</span><input name="phone" type="tel" maxlength="25" autocomplete="tel"></label>
+  <label><span data-t="logoUrl">HTTPS logo link (optional)</span><input name="logo_url" type="url" maxlength="1000" placeholder="https://..."></label>
+  <button type="submit" id="saveShop">Request approval</button>
  </form>
- <button id="refreshShop" type="button" class="secondary" data-t="refresh">Actualiser</button>
+ <button id="refreshShop" type="button" class="secondary" data-t="refresh">Refresh</button>
 </div>
 <div id="vendorSalesPanel" class="shop-box" hidden>
- <h3 data-t="mySales">Mes ventes et commissions</h3>
- <p class="shop-stat-note" data-t="forecastNote">Montants prévisionnels des nouvelles commandes, non encaissés. Aucun versement automatique.</p>
+ <h3 data-t="mySales">My sales and commissions</h3>
+ <p class="shop-stat-note" data-t="forecastNote">Forecast amounts for new orders, not confirmed or collected. No automatic payouts.</p>
  <div id="vendorSales"></div>
 </div>
 <div id="vendorProducts" class="shop-box" hidden>
-<h3 data-t="addProduct">Ajouter un produit</h3>
+<h3 data-t="addProduct">Add product</h3>
 <form id="seller">
-<input name="name" data-ph="productName" placeholder="Nom du produit" required maxlength="100">
-<textarea name="description" data-ph="description" placeholder="Description du produit" maxlength="500"></textarea>
+<input name="name" data-ph="productName" placeholder="Product name" required maxlength="100">
+<textarea name="description" data-ph="description" placeholder="Product description" maxlength="500"></textarea>
 <input name="price" id="price" type="number" min="1" max="100000000" step="1" required>
 <div id="sharedPriceBox" hidden>
 <label><span id="sharedPriceLabel"></span><input name="other_price" id="otherPrice" type="number" min="1" max="100000000" step="1"></label>
 <p class="muted" id="sharedPriceHint"></p>
 </div>
-<input name="stock" type="number" min="1" max="100000" step="1" data-ph="stock" placeholder="Quantité en stock" required>
-<label><span data-t="category">Catégorie</span><select name="cat" id="sellerCat" required></select></label>
-<label><span data-t="photo">Photo du produit (facultatif)</span><input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<input name="stock" type="number" min="1" max="100000" step="1" data-ph="stock" placeholder="Stock quantity" required>
+<label><span data-t="category">Category</span><select name="cat" id="sellerCat" required></select></label>
+<label><span data-t="photo">Product photo (optional)</span><input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp"></label>
 <img id="preview" alt="Preview" hidden>
-<label><span data-t="photoUrl">Ou lien HTTPS d’une photo (facultatif)</span><input name="photo_url" type="url" maxlength="1000" placeholder="https://..."></label>
-<p class="muted" data-t="photoHelp">Si l’envoi d’une photo échoue, utilisez un lien HTTPS public.</p>
-<button type="submit" data-t="publish">Publier le produit</button>
+<label><span data-t="photoUrl">Or HTTPS photo link (optional)</span><input name="photo_url" type="url" maxlength="1000" placeholder="https://..."></label>
+<p class="muted" data-t="photoHelp">If photo upload fails, use a public HTTPS link.</p>
+<button type="submit" data-t="publish">Publish product</button>
 </form>
 <p id="status" class="status" role="status"></p>
-<h3 data-t="myProducts">Mes produits</h3><div id="inventory"></div>
+<h3 data-t="myProducts">My products</h3><div id="inventory"></div>
 </div>
 </section>
 <section class="panel" id="admin" hidden>
 <h2 data-t="admin">Administration</h2>
 <p id="adminCountry" class="muted"></p>
 <div class="shop-box">
-<h3 data-t="manageShops">Gestion des boutiques</h3>
-<button type="button" id="refreshAdmin" data-t="refresh">Actualiser</button>
+<h3 data-t="manageShops">Manage shops</h3>
+<button type="button" id="refreshAdmin" data-t="refresh">Refresh</button>
 <p id="adminShopStatus" role="status" class="status"></p><div id="adminShops"></div>
 </div>
 <div class="shop-box">
-<h3 data-t="platformSales">Ventes et commissions de la plateforme</h3>
-<p class="shop-stat-note" data-t="forecastNote">Montants prévisionnels des nouvelles commandes, non encaissés. Aucun versement automatique.</p>
+<h3 data-t="platformSales">Platform sales and commissions</h3>
+<p class="shop-stat-note" data-t="forecastNote">Forecast amounts for new orders, not confirmed or collected. No automatic payouts.</p>
 <div id="adminSales"></div>
 </div>
 <div class="shop-box">
- <h3 data-t="manageDelivery">Zones et tarifs de livraison</h3>
- <p class="shop-stat-note" data-t="zoneAdminNote">Les nouveaux tarifs s’appliquent aux prochaines commandes. Les anciennes commandes restent inchangées.</p>
- <button id="refreshZones" type="button" data-t="refresh">Actualiser</button>
+ <h3 data-t="manageDelivery">Delivery zones and rates</h3>
+ <p class="shop-stat-note" data-t="zoneAdminNote">New rates apply to future orders. Previous orders are unchanged.</p>
+ <button id="refreshZones" type="button" data-t="refresh">Refresh</button>
  <p id="zoneAdminStatus" class="status" role="status"></p>
  <div id="adminZones"></div>
  <hr class="section-rule">
  <form id="zoneForm">
-  <h4 id="zoneFormTitle" data-t="addZone">Ajouter une ville</h4>
-  <label><span data-t="city">Ville</span><input name="city" required maxlength="80"></label>
+  <h4 id="zoneFormTitle" data-t="addZone">Add a city</h4>
+  <label><span data-t="city">City</span><input name="city" required maxlength="80"></label>
   <div class="zone-form-grid">
-   <label><span id="zoneFeeLabel">Tarif de livraison</span><input name="fee" type="number" required min="0" max="100000000" step="1"></label>
-   <label><span id="zoneFreeLabel">Livraison gratuite à partir de (facultatif)</span><input name="free_from" type="number" min="0" max="100000000" step="1"></label>
+   <label><span id="zoneFeeLabel">Delivery fee</span><input name="fee" type="number" required min="0" max="100000000" step="1"></label>
+   <label><span id="zoneFreeLabel">Free delivery from (optional)</span><input name="free_from" type="number" min="0" max="100000000" step="1"></label>
   </div>
-  <label class="zone-check"><input type="checkbox" name="active" checked><span data-t="zoneActive">Zone active</span></label>
-  <div class="shop-actions"><button id="saveZone" type="submit" data-t="saveZone">Enregistrer</button><button id="cancelZone" type="button" class="secondary" data-t="cancelEdit" hidden>Annuler</button></div>
+  <label class="zone-check"><input type="checkbox" name="active" checked><span data-t="zoneActive">Active zone</span></label>
+  <div class="shop-actions"><button id="saveZone" type="submit" data-t="saveZone">Save</button><button id="cancelZone" type="button" class="secondary" data-t="cancelEdit" hidden>Cancel</button></div>
  </form>
 </div>
-<h3 data-t="manageOrders">Gestion des commandes</h3><p class="notice" data-t="codAdminNote">Confirmez l’encaissement auprès du livreur avant de marquer une commande payée à la livraison comme livrée. Les commissions sont prévisionnelles et les reversements restent manuels.</p><div id="adminOrders"></div>
+<h3 data-t="manageOrders">Order management</h3><p class="notice" data-t="codAdminNote">Check MoMo receipts in the account before confirming payment. For cash on delivery, confirm collection with the courier before marking the order delivered. Commissions remain estimates and payouts manual.</p><div id="adminOrders"></div>
 </section>
 <section class="panel" id="history" hidden>
-<h2 data-t="myOrders">Mes commandes</h2>
+<h2 data-t="myOrders">My orders</h2>
 <p id="historyCountry" class="muted"></p><div id="orders"></div>
 </section>
 <!-- Phase 8: public business information and inbound partnership enquiries -->
 <div id="businessPages">
 <section class="biz-section" id="about" aria-labelledby="bizAboutH">
-<h2 id="bizAboutH" data-t="bizAboutTitle">MVP MARKET, une marketplace entre deux marchés</h2>
-<p data-t="bizAboutBody">MVP MARKET est un projet de commerce en ligne fondé par Yann Chris Mpay. Notre ambition est de rapprocher les consommateurs du Cameroun et des Émirats arabes unis des marques, fournisseurs et vendeurs, grâce à un catalogue accessible sur le web.</p>
+<h2 id="bizAboutH" data-t="bizAboutTitle">MVP MARKET, a marketplace connecting two markets</h2>
+<p data-t="bizAboutBody">MVP MARKET is an e-commerce venture founded by Yann Chris Mpay. Our ambition is to connect consumers in Cameroon and the United Arab Emirates with brands, suppliers and sellers through an accessible online catalogue.</p>
 <div class="biz-markets">
-<article class="biz-tile"><h3>🇨🇲 <span data-t="bizCm">Cameroun</span></h3><p data-t="bizCmDesc">Catalogue en FCFA et développement de partenariats locaux.</p></article>
-<article class="biz-tile"><h3>🇦🇪 <span data-t="bizAe">Émirats arabes unis</span></h3><p data-t="bizAeDesc">Catalogue en AED et développement du réseau de fournisseurs.</p></article>
+<article class="biz-tile" data-market-region="CM"><h3>🇨🇲 <span data-t="bizCm">Cameroon</span></h3><p data-t="bizCmDesc">Catalogue in XAF and development of local partnerships.</p></article>
+<article class="biz-tile" data-market-region="AE"><h3>🇦🇪 <span data-t="bizAe">United Arab Emirates</span></h3><p data-t="bizAeDesc">Catalogue in AED and development of a supplier network.</p></article>
 </div>
-<p class="biz-note" data-t="bizStatus">La plateforme est en phase de lancement. La licence commerciale aux Émirats est en cours de préparation. Les ventes et partenariats seront soumis aux autorisations et accords applicables.</p>
+<p class="biz-note" data-t="bizStatus">The platform is in its launch phase. UAE trade licensing is being prepared. Sales and partnerships are subject to applicable approvals and agreements.</p>
 </section>
 <section class="biz-section" id="partners" aria-labelledby="bizPartnerH">
-<h2 id="bizPartnerH" data-t="bizPTitle">Développons ensemble de nouvelles opportunités</h2>
-<p data-t="bizPBody">Nous souhaitons travailler avec des marques et distributeurs de produits authentiques, ainsi qu’avec des fournisseurs locaux. Nous étudions plusieurs formes de collaboration, selon les conditions de chaque partenaire.</p>
+<h2 id="bizPartnerH" data-t="bizPTitle">Let's build new commercial opportunities together</h2>
+<p data-t="bizPBody">We are looking to work with brands and distributors of authentic products, as well as local suppliers. We are open to different partnership models, according to each partner’s commercial terms.</p>
 <div class="biz-models">
-<article class="biz-tile"><h3 data-t="bizRetail">Achat en gros et revente</h3><p data-t="bizRetailBody">Étudier vos catalogues, tarifs professionnels et conditions de distribution.</p></article>
-<article class="biz-tile"><h3 data-t="bizMarket">Marketplace à la commission</h3><p data-t="bizMarketBody">Proposer des produits de partenaires sur la plateforme selon un accord commercial.</p></article>
-<article class="biz-tile"><h3 data-t="bizBrand">Distribution autorisée</h3><p data-t="bizBrandBody">Étudier les conditions d’agrément, de territoire et de commercialisation en ligne.</p></article>
+<article class="biz-tile"><h3 data-t="bizRetail">Wholesale &amp; resale</h3><p data-t="bizRetailBody">Explore your catalogues, trade pricing and distribution requirements.</p></article>
+<article class="biz-tile"><h3 data-t="bizMarket">Commission-based marketplace</h3><p data-t="bizMarketBody">Offer partner products on the platform under an agreed commercial arrangement.</p></article>
+<article class="biz-tile"><h3 data-t="bizBrand">Authorized distribution</h3><p data-t="bizBrandBody">Explore authorization, territory and online sales requirements.</p></article>
 </div>
-<h3 data-t="bizFormTitle">Parlons de votre entreprise</h3>
+<h3 data-t="bizFormTitle">Tell us about your business</h3>
 <form id="partnershipForm" class="biz-form">
-<label><span data-t="bizName">Nom de l’entreprise</span><input id="bizNameInput" maxlength="120" autocomplete="organization" required></label>
-<label><span data-t="bizPerson">Nom du contact</span><input id="bizPersonInput" maxlength="120" autocomplete="name" required></label>
-<label><span data-t="bizEmail">E-mail professionnel</span><input id="bizEmailInput" type="email" maxlength="160" autocomplete="email" required></label>
-<label><span data-t="bizMarketChoice">Marché souhaité</span><select id="bizMarketSelect"><option value="bizAe" data-t="bizAe">Émirats arabes unis</option><option value="bizCm" data-t="bizCm">Cameroun</option><option value="bizBoth" data-t="bizBoth">Les deux marchés</option><option value="bizOther" data-t="bizOther">Autre / à discuter</option></select></label>
-<label class="biz-wide"><span data-t="bizModel">Type de partenariat</span><select id="bizModelSelect"><option value="bizRetail" data-t="bizRetail">Achat en gros et revente</option><option value="bizMarket" data-t="bizMarket">Marketplace à la commission</option><option value="bizBrand" data-t="bizBrand">Distribution autorisée</option><option value="bizOther" data-t="bizOther">Autre / à discuter</option></select></label>
-<label class="biz-wide"><span data-t="bizMessage">Produits et proposition commerciale</span><textarea id="bizMessageInput" maxlength="1000" required></textarea></label>
-<p class="muted biz-wide" data-t="bizFormNote">Ce formulaire prépare un message WhatsApp. Vous choisissez ensuite de l’envoyer ou non. Aucun renseignement n’est enregistré par ce formulaire sur MVP MARKET.</p>
-<button class="biz-wide" type="submit" data-t="bizSend">Ouvrir la demande sur WhatsApp</button>
+<label><span data-t="bizName">Company name</span><input id="bizNameInput" maxlength="120" autocomplete="organization" required></label>
+<label><span data-t="bizPerson">Contact name</span><input id="bizPersonInput" maxlength="120" autocomplete="name" required></label>
+<label><span data-t="bizEmail">Business email</span><input id="bizEmailInput" type="email" maxlength="160" autocomplete="email" required></label>
+<label><span data-t="bizMarketChoice">Target market</span><select id="bizMarketSelect"><option value="bizAe" data-t="bizAe">United Arab Emirates</option><option value="bizCm" data-t="bizCm">Cameroon</option><option value="bizBoth" data-t="bizBoth">Both markets</option><option value="bizOther" data-t="bizOther">Other / to discuss</option></select></label>
+<label class="biz-wide"><span data-t="bizModel">Partnership type</span><select id="bizModelSelect"><option value="bizRetail" data-t="bizRetail">Wholesale &amp; resale</option><option value="bizMarket" data-t="bizMarket">Commission-based marketplace</option><option value="bizBrand" data-t="bizBrand">Authorized distribution</option><option value="bizOther" data-t="bizOther">Other / to discuss</option></select></label>
+<label class="biz-wide"><span data-t="bizMessage">Products and commercial proposal</span><textarea id="bizMessageInput" maxlength="1000" required></textarea></label>
+<p class="muted biz-wide" data-t="bizFormNote">This form prepares a WhatsApp message. You can then choose whether to send it. This form does not store your details on MVP MARKET.</p>
+<button class="biz-wide" type="submit" data-t="bizSend">Open enquiry in WhatsApp</button>
 </form>
 </section>
 <section class="biz-section" id="policies" aria-labelledby="bizPolicyH">
-<h2 id="bizPolicyH" data-t="bizPolicyTitle">Informations de livraison et de retour</h2>
-<h3 data-t="bizDelivery">Livraison</h3><p data-t="bizDeliveryBody">Sélectionnez votre marché et votre ville pour consulter les frais disponibles dans le panier. Les délais et la disponibilité doivent être confirmés avant expédition.</p>
-<h3 data-t="bizReturn">Retours et réclamations</h3><p data-t="bizReturnBody">Contactez MVP MARKET avec votre référence de commande pour toute demande de retour, d’échange ou de remboursement. Les conditions détaillées doivent être finalisées conformément aux droits applicables aux consommateurs.</p>
-<p class="biz-note" data-t="bizPolicyNote">Les conditions commerciales définitives restent à valider avant le lancement commercial complet.</p>
+<h2 id="bizPolicyH" data-t="bizPolicyTitle">Delivery and return information</h2>
+<h3 data-t="bizDelivery">Delivery</h3><p data-t="bizDeliveryBody">Select your market and city to view available delivery fees in the cart. Delivery times and availability must be confirmed before dispatch.</p>
+<h3 data-t="bizReturn">Returns and enquiries</h3><p data-t="bizReturnBody">Contact MVP MARKET with your order reference for return, exchange or refund enquiries. Detailed policies are to be finalized in accordance with applicable consumer rights.</p>
+<p class="biz-note" data-t="bizPolicyNote">Final commercial terms are subject to validation before the full commercial launch.</p>
 </section>
 <section class="biz-section" id="business-contact">
-<h2 data-t="bizContact">Contact professionnel</h2><p data-t="bizContactBody">Pour les marques, fournisseurs et distributeurs : contactez directement notre équipe via WhatsApp.</p>
+<h2 data-t="bizContact">Business enquiries</h2><p data-t="bizContactBody">For brands, suppliers and distributors: contact our team directly via WhatsApp.</p>
 <a href="https://wa.me/971504895696" target="_blank" rel="noopener noreferrer">WhatsApp +971 50 489 5696</a>
 </section>
 </div>
 </main>
-<footer><div class="foot-inner"><div><strong>MVP MARKET</strong><p id="footerPayment"></p><p id="footerPaymentNote"></p></div><div class="biz-footer"><a href="#about" data-biz-link data-t="bizAbout">À propos</a><a href="#partners" data-biz-link data-t="bizPartners">Devenir partenaire</a><a href="#policies" data-biz-link data-t="bizPolicies">Livraison et retours</a><a href="#business-contact" data-biz-link data-t="bizContact">Contact professionnel</a></div></div></footer>
+<footer><div class="foot-inner"><div><strong>MVP MARKET</strong><p id="footerPayment"></p><p id="footerPaymentNote"></p></div><div class="biz-footer"><a href="#about" data-biz-link data-t="bizAbout">About us</a><a href="#partners" data-biz-link data-t="bizPartners">Become a partner</a><a href="#policies" data-biz-link data-t="bizPolicies">Delivery &amp; returns</a><a href="#business-contact" data-biz-link data-t="bizContact">Business enquiries</a></div></div></footer>
 <a class="whatsapp" id="whatsapp" href="https://wa.me/971504895696" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
-<div class="mobile-dock" id="mobileDock" aria-label="Navigation mobile">
-<button type="button" id="dockHome" class="is-current"><i class="dock-icon dock-home" aria-hidden="true"></i><span data-t="dockHome">Accueil</span></button>
-<button type="button" id="dockSearch"><i class="dock-icon dock-search" aria-hidden="true"></i><span data-t="dockSearch">Recherche</span></button>
-<button type="button" id="dockCart"><i class="dock-icon dock-bag" aria-hidden="true"></i><span data-t="cart">Panier</span></button>
-<button type="button" id="dockAccount"><i class="dock-icon dock-user" aria-hidden="true"></i><span data-t="dockAccount">Compte</span></button>
+<div class="mobile-dock" id="mobileDock" aria-label="Mobile navigation">
+<button type="button" id="dockHome" class="is-current"><i class="dock-icon dock-home" aria-hidden="true"></i><span data-t="dockHome">Home</span></button>
+<button type="button" id="dockSearch"><i class="dock-icon dock-search" aria-hidden="true"></i><span data-t="dockSearch">Search</span></button>
+<button type="button" id="dockCart"><i class="dock-icon dock-bag" aria-hidden="true"></i><span data-t="cart">Cart</span></button>
+<button type="button" id="dockAccount"><i class="dock-icon dock-user" aria-hidden="true"></i><span data-t="dockAccount">Account</span></button>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -659,10 +659,29 @@ function storageSet(k,v){try{localStorage.setItem(k,v);}catch{}}
 function jsonGet(k,fallback){try{return JSON.parse(storageGet(k,'')) ?? fallback;}catch{return fallback;}}
 const bizQuery=new URLSearchParams(location.search);
 const bizLang=bizQuery.get('lang');
-let lang = ['en','fr'].includes(bizLang) ? bizLang : storageGet('mvp_language','fr') === 'en' ? 'en' : 'fr';
+let lang = ['en','fr'].includes(bizLang) ? bizLang : storageGet('mvp_language','en') === 'fr' ? 'fr' : 'en';
+// Select the local market before reading any country-specific cart or catalogue.
+// Device time zone and locale are used locally; no GPS or external IP lookup.
+function detectMarket(timeZone, languages){
+ const zone=String(timeZone||'').toLowerCase();
+ if(zone==='asia/dubai'||zone==='asia/muscat')return 'AE';
+ if(zone==='africa/douala'||zone==='africa/lagos')return 'CM';
+ for(const locale of languages||[]){
+  try{const region=new Intl.Locale(locale).region;if(region==='AE'||region==='CM')return region;}catch{}
+ }
+ return null;
+}
+let deviceZone='';
+try{deviceZone=Intl.DateTimeFormat().resolvedOptions().timeZone;}catch{}
+const detectedMarket=detectMarket(deviceZone,navigator.languages?.length?navigator.languages:[navigator.language]);
+const marketSessionKey='mvp_session_market_'+(detectedMarket||'unknown');
+function marketSessionGet(){try{return sessionStorage.getItem(marketSessionKey);}catch{return null;}}
+function marketSessionSet(code){try{sessionStorage.setItem(marketSessionKey,code);}catch{}}
+function initialMarket(explicit,manual,detected,saved){
+ return [explicit,manual,detected,saved,'CM'].find(code=>code==='AE'||code==='CM');
+}
 const bizCountry=bizQuery.get('market');
-let country = ['AE','CM'].includes(bizCountry) ? bizCountry : storageGet('mvp_market_country','CM');
-if (!Object.hasOwn(marketData,country)) country = 'CM';
+let country=initialMarket(bizCountry,marketSessionGet(),detectedMarket,storageGet('mvp_market_country','CM'));
 const t = k => copy[k]?.[lang === 'en' ? 1 : 0] || k;
 const marketName = (code=country) => marketData[code] ? marketData[code].flag+' '+marketData[code].name[lang==='en'?1:0] : code;
 const money = (n,code=country) => Number(n).toLocaleString(lang==='en'?'en-GB':'fr-FR')+' '+(marketData[code]?.currency||code);
@@ -707,7 +726,12 @@ function updateStatic(){
  document.querySelectorAll('[data-ph]').forEach(n=>n.placeholder=t(n.dataset.ph));
  $('fr').classList.toggle('active',lang==='fr');$('en').classList.toggle('active',lang==='en');
  const old=$('payment').value;
- $('market').replaceChildren(...Object.keys(marketData).map(c=>option(marketName(c)+' · '+marketData[c].currency,c)));
+ const marketOrder=[country,country==='CM'?'AE':'CM'];
+ $('market').replaceChildren(...marketOrder.map(c=>option(marketName(c)+' · '+marketData[c].currency,c)));
+ $('market').setAttribute('aria-label',t('country'));
+ for(const l of ['en','fr'])$(l).setAttribute('aria-pressed',String(lang===l));
+ const marketCards=document.querySelector('.biz-markets');
+ for(const code of marketOrder){const card=marketCards?.querySelector('[data-market-region="'+code+'"]');if(card)marketCards.append(card);}
  $('market').value=country;
  $('payment').replaceChildren(...marketData[country].pay.map(p=>option(payName(p),p)));
  $('payment').value=marketData[country].pay.includes(old)?old:'Paiement à la livraison';
@@ -983,7 +1007,7 @@ async function refreshOrders(){
 }
 function switchMarket(code){
  if(busy||!marketData[code]||code===country){$('market').value=country;return;}
- storeBasket();country=code;storageSet('mvp_market_country',code);
+ storeBasket();country=code;marketSessionSet(code);storageSet('mvp_market_country',code);
  basket=readBasket(code);products=[];visibleProducts=[];orderRows=[];resetShopState();resetZones();catalogueReady=false;catalogueError='';ordersError='';
  category='Tout';$('search').value='';$('delivery').reset();$('delivery').hidden=true;$('orderWhatsApp').hidden=true;message('checkoutStatus','');
  $('seller').reset();clearPreview();message('status','');
@@ -1351,6 +1375,7 @@ $('dockSearch').onclick=()=>{if(busy)return;dockBuyer();window.scrollTo({top:0,b
 $('dockCart').onclick=()=>{if(busy)return;dockBuyer();$('cartBtn').click();setDockActive('dockCart');};
 $('dockAccount').onclick=()=>{if(busy)return;document.querySelector('#roles [data-role="account"]').click();$('account').scrollIntoView({behavior:'smooth'});setDockActive('dockAccount');};
 
+$('bizMarketSelect').value=country==='AE'?'bizAe':'bizCm';
 updateStatic();showPage('buyer');
 if(db){
  db.auth.onAuthStateChange((_event,session)=>{
@@ -1434,5 +1459,3 @@ refreshProducts();refreshDeliveryZones();
 </script>
 </body>
 </html>
-
-
