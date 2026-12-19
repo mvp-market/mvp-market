@@ -189,6 +189,124 @@ footer{background:var(--dark);color:var(--lightgold);padding:24px 24px 86px;text
 .biz-footer a{color:white;font-weight:650;text-underline-offset:4px}
 @media(max-width:600px){.biz-form{grid-template-columns:1fr}.biz-nav{gap:4px 14px}.biz-section{margin:20px 0}}
 </style>
+<style>
+/* Phase 9 — MVP MARKET editorial storefront. Existing business logic is unchanged. */
+:root{--dark:#112d25;--green:#183e32;--gold:#b79248;--lightgold:#dec48d;--paper:#f7f7f4;--ink:#171b18;--muted:#606963}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select,textarea{border-radius:5px;border:1px solid #d5d9d4}
+button{background:var(--dark);border-color:var(--dark);color:#fff;font-weight:650}
+button:hover{filter:brightness(1.08)}
+button.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+header{background:#fff;color:var(--ink);padding:0 24px 14px;border-bottom:1px solid #e4e6df}
+.header-wrap{max-width:1280px;margin:auto}
+.controls{margin:0 0 13px;padding:7px 0;border-bottom:1px solid #eceee8;min-height:38px;justify-content:flex-end;gap:12px;flex-wrap:nowrap}
+.market{flex:0 1 auto;min-width:0;font-size:12px;color:var(--muted)}
+.market select{font-size:12px;font-weight:650;background:#fff;border:0;padding:6px 4px;max-width:220px}
+.language{gap:3px}
+.language button{min-height:30px;color:var(--muted);background:#fff;border:0;font-size:12px;padding:5px 8px}
+.language button.active{color:var(--dark);background:#edf1eb}
+.line{display:grid;grid-template-columns:auto minmax(150px,1fr) auto;align-items:center;gap:clamp(12px,3vw,40px)}
+.brand{min-width:0;gap:10px}
+.brand img{width:54px;height:54px;box-shadow:none;border:0;border-radius:100%}
+.brand h1{font-size:clamp(19px,2vw,25px);letter-spacing:.06em;color:var(--dark);line-height:1.1}
+.brand small{font-size:11px;color:var(--muted);white-space:nowrap}
+#search{margin:0;background:#f5f6f3;border-color:#e4e6df;padding:13px 14px;min-height:46px}
+#cartBtn{min-height:44px;padding:10px 17px;background:white;color:var(--dark);border-color:#c6cdc5;white-space:nowrap}
+#pwaControl{display:flex;flex-flow:row wrap;align-items:center;margin:8px 0 0;gap:8px}
+#pwaInstall{background:white;color:var(--muted);border:0;padding:3px 0;min-height:34px;font-size:12px;text-decoration:underline;text-underline-offset:4px;font-weight:500}
+#pwaHelp{color:var(--ink)}
+.biz-nav{margin:0;gap:20px;justify-content:flex-start}
+.biz-nav a{color:#454c47;font-size:12px;font-weight:600;padding:5px 0;min-height:28px;text-decoration:none}
+.site-links{display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}
+#roles{max-width:1280px;gap:3px;padding:8px 24px 5px;margin:0 auto}
+#roles button,#roles button:not(.active){background:transparent;border:0;border-radius:0;padding:7px 14px;color:var(--muted);font-size:13px;min-height:36px}
+#roles button.active{color:var(--dark);box-shadow:inset 0 -2px var(--gold);font-weight:750}
+#nav{background:transparent;padding:4px 24px 10px;max-width:1280px;margin:auto;gap:6px;overflow-x:auto;scrollbar-width:thin}
+#nav button{color:var(--ink);background:transparent;border:1px solid transparent;padding:8px 14px;min-height:38px;border-radius:4px;white-space:nowrap;font-size:13px;font-weight:650}
+#nav button.active{background:var(--dark);color:white;border-color:var(--dark)}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;min-height:420px;max-width:1280px;overflow:hidden;margin:7px auto 0;padding:0;box-shadow:none;border:0;border-radius:6px;background:var(--dark);color:white}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(28px,5vw,70px);position:relative;z-index:1}
+.hero small{font-size:12px;color:var(--lightgold);letter-spacing:.1em;font-weight:650}
+.hero h2{font-size:clamp(35px,5vw,67px);letter-spacing:-.035em;line-height:1.04;font-weight:780;max-width:560px;margin:15px 0}
+.hero p{color:#e1e7e1;max-width:450px;font-size:16px;line-height:1.6;margin:0 0 25px}
+.biz-hero-actions{gap:11px;align-items:center}
+#discover{background:white;color:var(--dark);border:1px solid white;padding:13px 19px;min-height:49px;display:inline-flex;gap:12px;align-items:center}
+#discover:after{content:"→";font-size:20px;line-height:1}
+.biz-secondary{color:white;border:1px solid #ffffff60;border-radius:5px;font-size:14px;min-height:49px;padding:12px 16px}
+.hero-visual{position:relative;min-height:390px;background:linear-gradient(135deg,#e3e5dd,#f1efe7);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-visual img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center}
+.hero-visual.hero-fallback{background:radial-gradient(ellipse at center,#586f5f,#19382d 70%)}
+.hero-visual.hero-fallback img{position:relative;inset:auto;object-fit:contain;width:40%;height:auto;max-width:200px;aspect-ratio:1}
+.hero-product{position:absolute;bottom:18px;right:18px;left:18px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fffffff0;color:var(--ink);padding:12px 15px;border-radius:4px;font-weight:650;backdrop-filter:blur(5px)}
+.hero-product span:last-child{white-space:nowrap;color:var(--dark)}
+#catalogNotice{border:1px solid #e2e6df;border-left:3px solid var(--gold);background:#fff;padding:12px 16px;color:var(--muted);font-size:13px;margin:17px 0 22px}
+main{max-width:1280px;padding:0 24px 35px}
+#heading{font-size:clamp(23px,3vw,34px);letter-spacing:-.03em;margin:0 0 18px;font-weight:750}
+#catalog.grid{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:17px;align-items:stretch}
+#catalog .product{max-width:none;width:100%;border:1px solid #e3e5df;border-radius:6px;box-shadow:none;background:#fff}
+#catalog .photo{aspect-ratio:1.12;object-fit:contain;background:#f7f7f3;font-size:30px;padding:8px}
+#catalog .info{padding:15px;gap:9px}
+#catalog .info>span.muted:first-child{font-size:11px;font-weight:650;letter-spacing:.045em;text-transform:uppercase}
+#catalog .info h3{font-size:17px;line-height:1.3;font-weight:650;letter-spacing:-.015em}
+#catalog .price{font-size:20px;font-weight:750;color:var(--dark)}
+#catalog .info button{width:100%;border:1px solid var(--dark);background:var(--dark);color:white;min-height:44px}
+.product-desc{color:var(--muted);font-size:13px}
+.product-desc summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-weight:550}
+.product-desc p{margin:6px 0;line-height:1.55}
+#catalog .info>span.muted:not(:first-child){color:#536159;font-size:12px}
+.panel,.biz-section{border-color:#e1e4db;border-radius:6px;box-shadow:none}
+.biz-section{margin:28px 0;padding:clamp(18px,4vw,42px);scroll-margin-top:20px}
+.biz-section h2{letter-spacing:-.025em}
+.biz-tile{background:#f3f4ef;border-color:#e1e4dc;border-radius:4px}
+.biz-note{background:#f6f1e4;border-left:3px solid var(--gold);border-radius:3px}
+footer{background:var(--dark);color:var(--lightgold);padding:28px 20px 40px;text-align:left}
+footer .foot-inner{max-width:1280px;margin:auto;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start}
+footer strong{font-size:22px;letter-spacing:.07em;color:white}
+footer p{margin:6px 0;color:#d5dfd5;font-size:13px}
+.biz-footer{margin:0;justify-content:flex-start;gap:14px 20px}
+.biz-footer a{font-size:13px;text-decoration:none;color:#fff}
+.whatsapp{background:#225f45;border-radius:5px;box-shadow:0 4px 12px #12372a20}
+.mobile-dock{display:none}
+@media(max-width:1320px){.hero{margin:7px 24px 0}}
+@media(max-width:800px){
+ header{padding:0 16px 10px}.controls{justify-content:space-between;margin:0 0 10px}
+ .market select{max-width:205px}.brand{gap:8px}.brand img{width:42px;height:42px;flex:none}.brand h1{font-size:20px}.brand small{font-size:10px;white-space:normal}
+ .line{grid-template-columns:minmax(0,1fr) auto;gap:10px}.line #search{grid-row:2;grid-column:1/-1}.line #cartBtn{grid-row:1;grid-column:2;min-height:40px;padding:8px 12px;font-size:13px}
+ #pwaControl{margin:2px 0}.site-links{gap:0}.biz-nav{gap:14px;flex-wrap:nowrap;overflow:auto;width:100%;scrollbar-width:none}.biz-nav a{white-space:nowrap;font-size:11px}
+ #roles{padding:4px 16px 0;gap:4px}#roles button,#roles button:not(.active){padding:8px 10px;font-size:12px;min-height:36px}
+ #nav{padding:5px 16px 10px;gap:5px}#nav button{font-size:12px;padding:8px 12px;min-height:38px}
+ main{padding:0 16px 20px}
+ .hero{margin:0 0 0;min-height:0;grid-template-columns:1fr;border-radius:0;position:relative}
+ .hero-visual{grid-row:1;min-height:clamp(280px,85vw,510px)}
+ .hero-visual img{object-fit:cover}
+ .hero-copy{grid-row:2;padding:23px 19px 26px}
+ .hero h2{font-size:clamp(34px,9vw,54px);max-width:420px;margin:10px 0}
+ .hero small{font-size:10px}.hero p{font-size:14px;margin:0 0 18px}
+ .biz-hero-actions{gap:8px}#discover{padding:12px 13px;min-height:45px;font-size:13px}.biz-secondary{font-size:12px;padding:11px;min-height:45px}
+ .hero-product{bottom:12px;left:12px;right:12px;font-size:13px}
+ #catalogNotice{margin:14px 0 16px;padding:10px 12px;font-size:12px}#heading{margin-bottom:13px}
+ #catalog.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #catalog .info{padding:10px;gap:6px}#catalog .info h3{font-size:14px}#catalog .price{font-size:16px}
+ #catalog .photo{padding:5px;aspect-ratio:1}
+ #catalog .info button{font-size:12px;padding:8px 5px;white-space:normal}
+ .product-desc{font-size:12px}
+ footer{padding:24px 16px 92px}
+ .whatsapp{position:static;margin:8px auto 92px;padding:12px 17px;display:table;text-align:center;max-width:calc(100% - 30px)}
+ .mobile-dock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;z-index:5;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #dfe3dd;box-shadow:0 -3px 12px #00000009;padding:7px 5px calc(7px + env(safe-area-inset-bottom,0px));gap:3px}
+ .mobile-dock button{min-width:0;min-height:46px;border:none;background:transparent;color:var(--muted);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 2px;font-size:10px;line-height:1.1}
+ .mobile-dock button.is-current{color:var(--dark);background:#e9eee7}
+ .dock-icon{position:relative;width:19px;height:19px;display:block;color:inherit;font-style:normal}
+ .dock-home:before{content:"";position:absolute;width:12px;height:12px;left:3px;top:5px;border:1.7px solid currentColor;border-radius:2px}
+ .dock-home:after{content:"";position:absolute;width:11px;height:11px;left:4px;top:1px;transform:rotate(45deg);border-left:1.7px solid currentColor;border-top:1.7px solid currentColor;background:transparent}
+ .dock-search:before{content:"";position:absolute;border:1.7px solid currentColor;border-radius:50%;width:11px;height:11px;left:1px;top:1px}
+ .dock-search:after{content:"";position:absolute;width:7px;height:1.7px;background:currentColor;transform:rotate(45deg);left:12px;top:14px}
+ .dock-bag:before{content:"";position:absolute;left:2px;right:2px;top:5px;bottom:1px;border:1.7px solid currentColor;border-radius:2px}
+ .dock-bag:after{content:"";position:absolute;left:6px;right:6px;top:1px;height:7px;border:1.7px solid currentColor;border-bottom:0;border-radius:6px 6px 0 0}
+ .dock-user:before{content:"";position:absolute;left:6px;top:0;width:7px;height:7px;border:1.7px solid currentColor;border-radius:50%}
+ .dock-user:after{content:"";position:absolute;left:2px;right:2px;bottom:0;height:8px;border:1.7px solid currentColor;border-bottom:0;border-radius:12px 12px 0 0}
+}
+@media(max-width:340px){#catalog.grid{grid-template-columns:minmax(0,1fr)}.brand h1{font-size:18px}.brand small{display:none}}
+</style>
 </head>
 <body>
 <header>
@@ -201,15 +319,16 @@ footer{background:var(--dark);color:var(--lightgold);padding:24px 24px 86px;text
 </div>
 <div class="line">
 <div class="brand"><img src="9AF6DD14-81F9-4DCD-BBF1-B599AC448D48.png" alt="Logo MVP MARKET"><div><h1>MVP MARKET</h1><small data-t="slogan">Achetez local, vendez partout.</small></div></div>
+<input id="search" data-ph="search" placeholder="Rechercher un produit…" type="search" aria-label="Search / Rechercher">
 <button id="cartBtn" type="button">Panier (0)</button>
 </div>
-<div class="pwa-control" id="pwaControl" hidden>
+<div class="site-links"><div class="pwa-control" id="pwaControl" hidden>
 <button type="button" id="pwaInstall" aria-controls="pwaHelp" aria-expanded="false">Installer l’application</button>
 <p id="pwaHelp" role="status" hidden></p>
 </div>
-<input id="search" data-ph="search" placeholder="Rechercher un produit…" type="search" aria-label="Search / Rechercher">
+
 <div class="biz-nav" aria-label="MVP MARKET"><a href="#about" data-biz-link data-t="bizAbout">À propos</a><a href="#partners" data-biz-link data-t="bizPartners">Devenir partenaire</a><a href="#policies" data-biz-link data-t="bizPolicies">Livraison et retours</a><a href="#business-contact" data-biz-link data-t="bizContact">Contact professionnel</a></div>
-</div>
+</div></div>
 </header>
 <div id="roles">
 <button data-role="buyer" class="active" data-t="buyer">Acheteur</button>
@@ -219,10 +338,13 @@ footer{background:var(--dark);color:var(--lightgold);padding:24px 24px 86px;text
 </div>
 <nav id="nav" aria-label="Categories"></nav>
 <section class="hero" id="hero">
+<div class="hero-copy">
 <small id="welcome">BIENVENUE SUR MVP MARKET</small>
-<h2 data-t="hero">Vos envies, sans frontières.</h2>
-<p data-t="heroDesc">Mode, beauté, technologie et bien plus.</p>
+<h2 data-t="hero">Le monde à portée de main.</h2>
+<p data-t="heroDesc">Découvrez notre sélection de mode, sport, beauté et technologie.</p>
 <div class="biz-hero-actions"><button id="discover" data-t="discover">Découvrir les produits</button><a href="#partners" data-biz-link data-t="bizPartners" class="biz-secondary">Devenir partenaire</a></div>
+</div>
+<div id="heroVisual" class="hero-visual hero-fallback"><img id="heroPhoto" src="9AF6DD14-81F9-4DCD-BBF1-B599AC448D48.png" alt="Logo MVP MARKET"><div id="heroProduct" class="hero-product" hidden><span id="heroName"></span><span id="heroPrice"></span></div></div>
 </section>
 <main>
 <p id="catalogNotice" class="notice" data-t="notice">Commandez en ligne. Choisissez votre ville et votre mode de paiement.</p>
@@ -390,8 +512,14 @@ footer{background:var(--dark);color:var(--lightgold);padding:24px 24px 86px;text
 </section>
 </div>
 </main>
-<footer><strong>MVP MARKET</strong><p id="footerPayment"></p><p id="footerPaymentNote"></p><div class="biz-footer"><a href="#about" data-biz-link data-t="bizAbout">À propos</a><a href="#partners" data-biz-link data-t="bizPartners">Devenir partenaire</a><a href="#policies" data-biz-link data-t="bizPolicies">Livraison et retours</a><a href="#business-contact" data-biz-link data-t="bizContact">Contact professionnel</a></div></footer>
+<footer><div class="foot-inner"><div><strong>MVP MARKET</strong><p id="footerPayment"></p><p id="footerPaymentNote"></p></div><div class="biz-footer"><a href="#about" data-biz-link data-t="bizAbout">À propos</a><a href="#partners" data-biz-link data-t="bizPartners">Devenir partenaire</a><a href="#policies" data-biz-link data-t="bizPolicies">Livraison et retours</a><a href="#business-contact" data-biz-link data-t="bizContact">Contact professionnel</a></div></div></footer>
 <a class="whatsapp" id="whatsapp" href="https://wa.me/971504895696" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+<div class="mobile-dock" id="mobileDock" aria-label="Navigation mobile">
+<button type="button" id="dockHome" class="is-current"><i class="dock-icon dock-home" aria-hidden="true"></i><span data-t="dockHome">Accueil</span></button>
+<button type="button" id="dockSearch"><i class="dock-icon dock-search" aria-hidden="true"></i><span data-t="dockSearch">Recherche</span></button>
+<button type="button" id="dockCart"><i class="dock-icon dock-bag" aria-hidden="true"></i><span data-t="cart">Panier</span></button>
+<button type="button" id="dockAccount"><i class="dock-icon dock-user" aria-hidden="true"></i><span data-t="dockAccount">Compte</span></button>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 'use strict';
@@ -401,6 +529,7 @@ const ADMIN_UID = 'b537dae2-1b66-4d9d-a905-7c119f6b9c4d';
 const db = window.supabase?.createClient(DB_URL, DB_KEY);
 const $ = id => document.getElementById(id);
 const copy = {
+ dockHome:['Accueil','Home'],dockSearch:['Recherche','Search'],dockAccount:['Compte','Account'],productDetails:['Description','Product details'],
  bizAbout:["À propos","About us"],
  bizPartners:["Devenir partenaire","Become a partner"],
  bizPolicies:["Livraison et retours","Delivery & returns"],
@@ -441,7 +570,7 @@ const copy = {
  
  country:['Pays','Country'],slogan:['Achetez local, vendez partout.','Shop locally, sell globally.'],
  buyer:['Acheteur','Buyer'],account:['Mon compte','My account'],seller:['Vendeur','Seller'],admin:['Administration','Administration'],
- hero:['Vos envies, sans frontières.','Your desires, without borders.'],heroDesc:['Mode, beauté, technologie et bien plus.','Fashion, beauty, technology and more.'],
+ hero:['Le monde à portée de main.','Discover a world of choice.'],heroDesc:['Découvrez notre sélection de mode, sport, beauté et technologie.','Discover our selection of fashion, sports, beauty and technology.'],
  discover:['Découvrir les produits','Discover products'],notice:['Commandez en ligne. Choisissez votre ville pour calculer les frais et sélectionner votre mode de paiement.','Order online. Choose your city to calculate fees and select your payment method.'],
  search:['Rechercher un produit…','Search for a product…'],selection:['Notre sélection','Our selection'],cart:['Panier','Cart'],myCart:['Mon panier','My cart'],
   payment:['Mode de paiement','Payment method'],
@@ -604,6 +733,7 @@ function updatePaymentHelp(){
 $('payment').onchange=updatePaymentHelp;
 function updateNav(){for(const b of $('nav').querySelectorAll('button'))b.classList.toggle('active',b.dataset.cat===category);}
 function renderCatalog(){
+ renderFeaturedProduct();
  const root=$('catalog');root.replaceChildren();
  $('heading').textContent=category==='Tout'?t('selection'):catName(category);
  message('catalogStatus',catalogueError? t('unavailable')+' : '+catalogueError:!catalogueReady?t('loading'):'',!!catalogueError);
@@ -615,7 +745,7 @@ function renderCatalog(){
   if(p.image_url&&/^https:\/\//i.test(p.image_url)){const im=node('img',undefined,'photo');im.alt=p.name||t('imageAlt');im.loading='lazy';im.referrerPolicy='no-referrer';im.onerror=()=>im.replaceWith(node('div','📦','photo'));im.src=p.image_url;d.append(im);}else d.append(node('div','📦','photo'));
   const info=node('div',undefined,'info');
   info.append(node('span',catName(p.category),'muted'),node('h3',publicProductName(p)),node('span',money(p.price,p.country_code),'price'));
-  if(p.description)info.append(node('p',publicDescription(p),'muted'));
+  if(p.description){const details=node('details',undefined,'product-desc');details.append(node('summary',t('productDetails')),node('p',publicDescription(p)));info.append(details);}
   info.append(node('span',t('stockLabel')+' : '+p.stock,'muted'));
   const add=btn(Number(p.stock)>0?t('add'):t('out'),()=>{
    if(busy)return;
@@ -808,6 +938,7 @@ function showPage(p){
  if(p==='admin'&&!isAdmin())p='account';
  if(page!==p){$('cart').hidden=true;$('delivery').hidden=true;}
  page=p;
+ setDockActive(p==='buyer'?'dockHome':p==='account'?'dockAccount':null);
  for(const id of ['nav','hero','catalogNotice','heading','catalog','search','cartBtn','businessPages'])$(id).hidden=p!=='buyer';
  $('catalogStatus').hidden=p!=='buyer'||(!catalogueError&&catalogueReady);
  $('history').hidden=p!=='buyer'||!user;
@@ -1181,7 +1312,7 @@ $('zoneForm').onsubmit=async e=>{
  }catch(e){message('zoneAdminStatus',errorMessage(e),true);}finally{setBusy(false);}
 };
 // Phase 8 presentation helpers; no changes to database, auth, orders or payments.
-const normalizeBizText=s=>String(s||'').trim().replace(/\s+/g,' ');
+const normalizeBizText=s=>String(s||'').replace(/[\s*]+/g,'').normalize('NFC');
 const bizEnglishDescriptions=new Map([["Baskets Duchini Polo Club beige et taupe, à lacets, avec empiècements effet suédé, logo latéral et semelle à motif alvéolé. Style décontracté et élégant. Pointure à confirmer avant la commande. Photo retouchée.","Beige and taupe Duchini Polo Club lace-up sneakers with suede-effect panels, a side logo and honeycomb-pattern sole. Casual, elegant style. Confirm shoe size before ordering. Edited photo."],["Baskets Lee Cooper pour homme, de couleur bleu nuit avec semelle blanche et détails camel. Un design moderne et élégant, idéal pour les sorties et promenades","Men’s Lee Cooper sneakers in midnight blue with a white sole and camel accents. A modern, elegant design for casual outings and walks."],["Découvrez la Sony PlayStation 5 avec son stockage SSD ultra-rapide de 825 Go. Profitez d’une expérience de jeu immersive, de graphismes haute définition et de temps de chargement réduits. Caractéristiques techniques : * Marque : Sony * Modèle : PlayStation 5 * Stockage : SSD 825 GB / 825 Go * Mémoire RAM : 16 Go GDDR6 * Résolution : jusqu’à 4K à 120 Hz selon le jeu * Technologie Ray Tracing * Manette compatible : DualSense sans fil * Connectivité : Wi-Fi","Sony PlayStation 5 with an ultra-fast 825 GB SSD, immersive gaming, high-definition graphics and reduced loading times. Specifications: Sony PlayStation 5; 825 GB SSD; 16 GB GDDR6 RAM; up to 4K at 120 Hz depending on the game; ray tracing; compatible with wireless DualSense controller; Wi-Fi."]].map(([fr,en])=>[normalizeBizText(fr),en]));
 function publicProductName(p){
  if(lang!=='en')return p.name;
@@ -1199,6 +1330,26 @@ $('partnershipForm').addEventListener('submit',e=>{
  const msg=['MVP MARKET — '+t('bizPartners'),...fields.map(([label,id])=>t(label)+': '+(id.endsWith('Select')?t($(id).value):$(id).value.trim()))].join('\n');
  window.open('https://wa.me/971504895696?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');
 });
+
+// Phase 9: presentation only; reads the existing approved product list.
+const fallbackHeroLogo='9AF6DD14-81F9-4DCD-BBF1-B599AC448D48.png';
+function renderFeaturedProduct(){
+ const p=catalogueReady&&!catalogueError?visibleProducts.find(x=>Number(x.stock)>0&&x.image_url&&/^https:\/\//i.test(x.image_url)):null;
+ const visual=$('heroVisual'),image=$('heroPhoto'),label=$('heroProduct');
+ if(!p){visual.classList.add('hero-fallback');label.hidden=true;if(image.getAttribute('src')!==fallbackHeroLogo){image.onerror=null;image.src=fallbackHeroLogo;}image.alt='Logo MVP MARKET';return;}
+ visual.classList.remove('hero-fallback');label.hidden=false;$('heroName').textContent=publicProductName(p);$('heroPrice').textContent=money(p.price,p.country_code);
+ if(image.getAttribute('src')!==p.image_url){
+  image.onerror=()=>{image.onerror=null;visual.classList.add('hero-fallback');label.hidden=true;image.src=fallbackHeroLogo;image.alt='Logo MVP MARKET';};
+  image.referrerPolicy='no-referrer';image.src=p.image_url;
+ }
+ image.alt=publicProductName(p);
+}
+function setDockActive(id){for(const b of $('mobileDock').querySelectorAll('button')){b.classList.toggle('is-current',b.id===id);if(b.id===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}}
+function dockBuyer(){if(page!=='buyer')document.querySelector('#roles [data-role="buyer"]').click();}
+$('dockHome').onclick=()=>{if(busy)return;dockBuyer();category='Tout';updateNav();$('search').value='';renderCatalog();window.scrollTo({top:0,behavior:'smooth'});setDockActive('dockHome');};
+$('dockSearch').onclick=()=>{if(busy)return;dockBuyer();window.scrollTo({top:0,behavior:'smooth'});$('search').focus();setDockActive('dockSearch');};
+$('dockCart').onclick=()=>{if(busy)return;dockBuyer();$('cartBtn').click();setDockActive('dockCart');};
+$('dockAccount').onclick=()=>{if(busy)return;document.querySelector('#roles [data-role="account"]').click();$('account').scrollIntoView({behavior:'smooth'});setDockActive('dockAccount');};
 
 updateStatic();showPage('buyer');
 if(db){
@@ -1283,4 +1434,5 @@ refreshProducts();refreshDeliveryZones();
 </script>
 </body>
 </html>
+
 
