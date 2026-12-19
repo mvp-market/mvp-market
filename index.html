@@ -165,6 +165,30 @@ footer{background:var(--dark);color:var(--lightgold);padding:24px 24px 86px;text
   .brand img { width: 58px; height: 58px; }
 }
 </style>
+<style>
+/* Phase 8 – Professional presentation (existing storefront retained) */
+@media(min-width:801px){#catalog.grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}#catalog .product{max-width:390px;width:100%;}#catalog .photo{aspect-ratio:1.2;object-fit:contain;background:white;}}
+
+.biz-nav{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:15px}
+.biz-nav a{color:#fff;text-decoration:none;font-weight:650;padding:8px 0;min-height:36px}
+.biz-nav a:hover,.biz-nav a:focus-visible{text-decoration:underline}
+.biz-hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.biz-secondary{display:inline-flex;align-items:center;min-height:44px;padding:10px 15px;color:white;border:1px solid #f4c76b;border-radius:10px;text-decoration:none;font-weight:700}
+.biz-section{margin:28px 0;padding:clamp(16px,3vw,32px);background:white;border:1px solid #dce8df;border-radius:18px;scroll-margin-top:16px}
+.biz-section h2{font-size:clamp(22px,3vw,30px);margin:0 0 12px}
+.biz-section p{line-height:1.6}
+.biz-markets,.biz-models{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px;margin:16px 0}
+.biz-tile{border:1px solid #dce8df;border-radius:12px;padding:16px;background:#f5faf7}
+.biz-tile h3{font-size:17px;margin:0 0 8px}
+.biz-tile p{margin:0}
+.biz-form{max-width:760px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.biz-form .biz-wide{grid-column:1/-1}
+.biz-form button{justify-self:start;min-height:44px}
+.biz-note{padding:12px;background:#fff3cf;border-radius:10px}
+.biz-footer{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 20px;margin-top:16px}
+.biz-footer a{color:white;font-weight:650;text-underline-offset:4px}
+@media(max-width:600px){.biz-form{grid-template-columns:1fr}.biz-nav{gap:4px 14px}.biz-section{margin:20px 0}}
+</style>
 </head>
 <body>
 <header>
@@ -184,6 +208,7 @@ footer{background:var(--dark);color:var(--lightgold);padding:24px 24px 86px;text
 <p id="pwaHelp" role="status" hidden></p>
 </div>
 <input id="search" data-ph="search" placeholder="Rechercher un produit…" type="search" aria-label="Search / Rechercher">
+<div class="biz-nav" aria-label="MVP MARKET"><a href="#about" data-biz-link data-t="bizAbout">À propos</a><a href="#partners" data-biz-link data-t="bizPartners">Devenir partenaire</a><a href="#policies" data-biz-link data-t="bizPolicies">Livraison et retours</a><a href="#business-contact" data-biz-link data-t="bizContact">Contact professionnel</a></div>
 </div>
 </header>
 <div id="roles">
@@ -197,7 +222,7 @@ footer{background:var(--dark);color:var(--lightgold);padding:24px 24px 86px;text
 <small id="welcome">BIENVENUE SUR MVP MARKET</small>
 <h2 data-t="hero">Vos envies, sans frontières.</h2>
 <p data-t="heroDesc">Mode, beauté, technologie et bien plus.</p>
-<button id="discover" data-t="discover">Découvrir les produits</button>
+<div class="biz-hero-actions"><button id="discover" data-t="discover">Découvrir les produits</button><a href="#partners" data-biz-link data-t="bizPartners" class="biz-secondary">Devenir partenaire</a></div>
 </section>
 <main>
 <p id="catalogNotice" class="notice" data-t="notice">Commandez en ligne. Choisissez votre ville et votre mode de paiement.</p>
@@ -322,8 +347,50 @@ footer{background:var(--dark);color:var(--lightgold);padding:24px 24px 86px;text
 <h2 data-t="myOrders">Mes commandes</h2>
 <p id="historyCountry" class="muted"></p><div id="orders"></div>
 </section>
+<!-- Phase 8: public business information and inbound partnership enquiries -->
+<div id="businessPages">
+<section class="biz-section" id="about" aria-labelledby="bizAboutH">
+<h2 id="bizAboutH" data-t="bizAboutTitle">MVP MARKET, une marketplace entre deux marchés</h2>
+<p data-t="bizAboutBody">MVP MARKET est un projet de commerce en ligne fondé par Yann Chris Mpay. Notre ambition est de rapprocher les consommateurs du Cameroun et des Émirats arabes unis des marques, fournisseurs et vendeurs, grâce à un catalogue accessible sur le web.</p>
+<div class="biz-markets">
+<article class="biz-tile"><h3>🇨🇲 <span data-t="bizCm">Cameroun</span></h3><p data-t="bizCmDesc">Catalogue en FCFA et développement de partenariats locaux.</p></article>
+<article class="biz-tile"><h3>🇦🇪 <span data-t="bizAe">Émirats arabes unis</span></h3><p data-t="bizAeDesc">Catalogue en AED et développement du réseau de fournisseurs.</p></article>
+</div>
+<p class="biz-note" data-t="bizStatus">La plateforme est en phase de lancement. La licence commerciale aux Émirats est en cours de préparation. Les ventes et partenariats seront soumis aux autorisations et accords applicables.</p>
+</section>
+<section class="biz-section" id="partners" aria-labelledby="bizPartnerH">
+<h2 id="bizPartnerH" data-t="bizPTitle">Développons ensemble de nouvelles opportunités</h2>
+<p data-t="bizPBody">Nous souhaitons travailler avec des marques et distributeurs de produits authentiques, ainsi qu’avec des fournisseurs locaux. Nous étudions plusieurs formes de collaboration, selon les conditions de chaque partenaire.</p>
+<div class="biz-models">
+<article class="biz-tile"><h3 data-t="bizRetail">Achat en gros et revente</h3><p data-t="bizRetailBody">Étudier vos catalogues, tarifs professionnels et conditions de distribution.</p></article>
+<article class="biz-tile"><h3 data-t="bizMarket">Marketplace à la commission</h3><p data-t="bizMarketBody">Proposer des produits de partenaires sur la plateforme selon un accord commercial.</p></article>
+<article class="biz-tile"><h3 data-t="bizBrand">Distribution autorisée</h3><p data-t="bizBrandBody">Étudier les conditions d’agrément, de territoire et de commercialisation en ligne.</p></article>
+</div>
+<h3 data-t="bizFormTitle">Parlons de votre entreprise</h3>
+<form id="partnershipForm" class="biz-form">
+<label><span data-t="bizName">Nom de l’entreprise</span><input id="bizNameInput" maxlength="120" autocomplete="organization" required></label>
+<label><span data-t="bizPerson">Nom du contact</span><input id="bizPersonInput" maxlength="120" autocomplete="name" required></label>
+<label><span data-t="bizEmail">E-mail professionnel</span><input id="bizEmailInput" type="email" maxlength="160" autocomplete="email" required></label>
+<label><span data-t="bizMarketChoice">Marché souhaité</span><select id="bizMarketSelect"><option value="bizAe" data-t="bizAe">Émirats arabes unis</option><option value="bizCm" data-t="bizCm">Cameroun</option><option value="bizBoth" data-t="bizBoth">Les deux marchés</option><option value="bizOther" data-t="bizOther">Autre / à discuter</option></select></label>
+<label class="biz-wide"><span data-t="bizModel">Type de partenariat</span><select id="bizModelSelect"><option value="bizRetail" data-t="bizRetail">Achat en gros et revente</option><option value="bizMarket" data-t="bizMarket">Marketplace à la commission</option><option value="bizBrand" data-t="bizBrand">Distribution autorisée</option><option value="bizOther" data-t="bizOther">Autre / à discuter</option></select></label>
+<label class="biz-wide"><span data-t="bizMessage">Produits et proposition commerciale</span><textarea id="bizMessageInput" maxlength="1000" required></textarea></label>
+<p class="muted biz-wide" data-t="bizFormNote">Ce formulaire prépare un message WhatsApp. Vous choisissez ensuite de l’envoyer ou non. Aucun renseignement n’est enregistré par ce formulaire sur MVP MARKET.</p>
+<button class="biz-wide" type="submit" data-t="bizSend">Ouvrir la demande sur WhatsApp</button>
+</form>
+</section>
+<section class="biz-section" id="policies" aria-labelledby="bizPolicyH">
+<h2 id="bizPolicyH" data-t="bizPolicyTitle">Informations de livraison et de retour</h2>
+<h3 data-t="bizDelivery">Livraison</h3><p data-t="bizDeliveryBody">Sélectionnez votre marché et votre ville pour consulter les frais disponibles dans le panier. Les délais et la disponibilité doivent être confirmés avant expédition.</p>
+<h3 data-t="bizReturn">Retours et réclamations</h3><p data-t="bizReturnBody">Contactez MVP MARKET avec votre référence de commande pour toute demande de retour, d’échange ou de remboursement. Les conditions détaillées doivent être finalisées conformément aux droits applicables aux consommateurs.</p>
+<p class="biz-note" data-t="bizPolicyNote">Les conditions commerciales définitives restent à valider avant le lancement commercial complet.</p>
+</section>
+<section class="biz-section" id="business-contact">
+<h2 data-t="bizContact">Contact professionnel</h2><p data-t="bizContactBody">Pour les marques, fournisseurs et distributeurs : contactez directement notre équipe via WhatsApp.</p>
+<a href="https://wa.me/971504895696" target="_blank" rel="noopener noreferrer">WhatsApp +971 50 489 5696</a>
+</section>
+</div>
 </main>
-<footer><strong>MVP MARKET</strong><p id="footerPayment"></p><p id="footerPaymentNote"></p></footer>
+<footer><strong>MVP MARKET</strong><p id="footerPayment"></p><p id="footerPaymentNote"></p><div class="biz-footer"><a href="#about" data-biz-link data-t="bizAbout">À propos</a><a href="#partners" data-biz-link data-t="bizPartners">Devenir partenaire</a><a href="#policies" data-biz-link data-t="bizPolicies">Livraison et retours</a><a href="#business-contact" data-biz-link data-t="bizContact">Contact professionnel</a></div></footer>
 <a class="whatsapp" id="whatsapp" href="https://wa.me/971504895696" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -334,6 +401,44 @@ const ADMIN_UID = 'b537dae2-1b66-4d9d-a905-7c119f6b9c4d';
 const db = window.supabase?.createClient(DB_URL, DB_KEY);
 const $ = id => document.getElementById(id);
 const copy = {
+ bizAbout:["À propos","About us"],
+ bizPartners:["Devenir partenaire","Become a partner"],
+ bizPolicies:["Livraison et retours","Delivery & returns"],
+ bizContact:["Contact professionnel","Business enquiries"],
+ bizAboutTitle:["MVP MARKET, une marketplace entre deux marchés","MVP MARKET, a marketplace connecting two markets"],
+ bizAboutBody:["MVP MARKET est un projet de commerce en ligne fondé par Yann Chris Mpay. Notre ambition est de rapprocher les consommateurs du Cameroun et des Émirats arabes unis des marques, fournisseurs et vendeurs, grâce à un catalogue accessible sur le web.","MVP MARKET is an e-commerce venture founded by Yann Chris Mpay. Our ambition is to connect consumers in Cameroon and the United Arab Emirates with brands, suppliers and sellers through an accessible online catalogue."],
+ bizCm:["Cameroun","Cameroon"],
+ bizCmDesc:["Catalogue en FCFA et développement de partenariats locaux.","Catalogue in XAF and development of local partnerships."],
+ bizAe:["Émirats arabes unis","United Arab Emirates"],
+ bizAeDesc:["Catalogue en AED et développement du réseau de fournisseurs.","Catalogue in AED and development of a supplier network."],
+ bizStatus:["La plateforme est en phase de lancement. La licence commerciale aux Émirats est en cours de préparation. Les ventes et partenariats seront soumis aux autorisations et accords applicables.","The platform is in its launch phase. UAE trade licensing is being prepared. Sales and partnerships are subject to applicable approvals and agreements."],
+ bizPTitle:["Développons ensemble de nouvelles opportunités","Let's build new commercial opportunities together"],
+ bizPBody:["Nous souhaitons travailler avec des marques et distributeurs de produits authentiques, ainsi qu’avec des fournisseurs locaux. Nous étudions plusieurs formes de collaboration, selon les conditions de chaque partenaire.","We are looking to work with brands and distributors of authentic products, as well as local suppliers. We are open to different partnership models, according to each partner’s commercial terms."],
+ bizRetail:["Achat en gros et revente","Wholesale & resale"],
+ bizRetailBody:["Étudier vos catalogues, tarifs professionnels et conditions de distribution.","Explore your catalogues, trade pricing and distribution requirements."],
+ bizMarket:["Marketplace à la commission","Commission-based marketplace"],
+ bizMarketBody:["Proposer des produits de partenaires sur la plateforme selon un accord commercial.","Offer partner products on the platform under an agreed commercial arrangement."],
+ bizBrand:["Distribution autorisée","Authorized distribution"],
+ bizBrandBody:["Étudier les conditions d’agrément, de territoire et de commercialisation en ligne.","Explore authorization, territory and online sales requirements."],
+ bizFormTitle:["Parlons de votre entreprise","Tell us about your business"],
+ bizName:["Nom de l’entreprise","Company name"],
+ bizPerson:["Nom du contact","Contact name"],
+ bizEmail:["E-mail professionnel","Business email"],
+ bizMarketChoice:["Marché souhaité","Target market"],
+ bizBoth:["Les deux marchés","Both markets"],
+ bizOther:["Autre / à discuter","Other / to discuss"],
+ bizModel:["Type de partenariat","Partnership type"],
+ bizMessage:["Produits et proposition commerciale","Products and commercial proposal"],
+ bizSend:["Ouvrir la demande sur WhatsApp","Open enquiry in WhatsApp"],
+ bizFormNote:["Ce formulaire prépare un message WhatsApp. Vous choisissez ensuite de l’envoyer ou non. Aucun renseignement n’est enregistré par ce formulaire sur MVP MARKET.","This form prepares a WhatsApp message. You can then choose whether to send it. This form does not store your details on MVP MARKET."],
+ bizPolicyTitle:["Informations de livraison et de retour","Delivery and return information"],
+ bizDelivery:["Livraison","Delivery"],
+ bizDeliveryBody:["Sélectionnez votre marché et votre ville pour consulter les frais disponibles dans le panier. Les délais et la disponibilité doivent être confirmés avant expédition.","Select your market and city to view available delivery fees in the cart. Delivery times and availability must be confirmed before dispatch."],
+ bizReturn:["Retours et réclamations","Returns and enquiries"],
+ bizReturnBody:["Contactez MVP MARKET avec votre référence de commande pour toute demande de retour, d’échange ou de remboursement. Les conditions détaillées doivent être finalisées conformément aux droits applicables aux consommateurs.","Contact MVP MARKET with your order reference for return, exchange or refund enquiries. Detailed policies are to be finalized in accordance with applicable consumer rights."],
+ bizPolicyNote:["Les conditions commerciales définitives restent à valider avant le lancement commercial complet.","Final commercial terms are subject to validation before the full commercial launch."],
+ bizContactBody:["Pour les marques, fournisseurs et distributeurs : contactez directement notre équipe via WhatsApp.","For brands, suppliers and distributors: contact our team directly via WhatsApp."],
+ 
  country:['Pays','Country'],slogan:['Achetez local, vendez partout.','Shop locally, sell globally.'],
  buyer:['Acheteur','Buyer'],account:['Mon compte','My account'],seller:['Vendeur','Seller'],admin:['Administration','Administration'],
  hero:['Vos envies, sans frontières.','Your desires, without borders.'],heroDesc:['Mode, beauté, technologie et bien plus.','Fashion, beauty, technology and more.'],
@@ -423,8 +528,11 @@ const catName = v => lang === 'en' ? catEn[cats.indexOf(v)] || v : v;
 function storageGet(k, fallback){try{return localStorage.getItem(k) ?? fallback;}catch{return fallback;}}
 function storageSet(k,v){try{localStorage.setItem(k,v);}catch{}}
 function jsonGet(k,fallback){try{return JSON.parse(storageGet(k,'')) ?? fallback;}catch{return fallback;}}
-let lang = storageGet('mvp_language','fr') === 'en' ? 'en' : 'fr';
-let country = storageGet('mvp_market_country','CM');
+const bizQuery=new URLSearchParams(location.search);
+const bizLang=bizQuery.get('lang');
+let lang = ['en','fr'].includes(bizLang) ? bizLang : storageGet('mvp_language','fr') === 'en' ? 'en' : 'fr';
+const bizCountry=bizQuery.get('market');
+let country = ['AE','CM'].includes(bizCountry) ? bizCountry : storageGet('mvp_market_country','CM');
 if (!Object.hasOwn(marketData,country)) country = 'CM';
 const t = k => copy[k]?.[lang === 'en' ? 1 : 0] || k;
 const marketName = (code=country) => marketData[code] ? marketData[code].flag+' '+marketData[code].name[lang==='en'?1:0] : code;
@@ -506,8 +614,8 @@ function renderCatalog(){
   const d=node('article',undefined,'product');
   if(p.image_url&&/^https:\/\//i.test(p.image_url)){const im=node('img',undefined,'photo');im.alt=p.name||t('imageAlt');im.loading='lazy';im.referrerPolicy='no-referrer';im.onerror=()=>im.replaceWith(node('div','📦','photo'));im.src=p.image_url;d.append(im);}else d.append(node('div','📦','photo'));
   const info=node('div',undefined,'info');
-  info.append(node('span',catName(p.category),'muted'),node('h3',p.name),node('span',money(p.price,p.country_code),'price'));
-  if(p.description)info.append(node('p',p.description,'muted'));
+  info.append(node('span',catName(p.category),'muted'),node('h3',publicProductName(p)),node('span',money(p.price,p.country_code),'price'));
+  if(p.description)info.append(node('p',publicDescription(p),'muted'));
   info.append(node('span',t('stockLabel')+' : '+p.stock,'muted'));
   const add=btn(Number(p.stock)>0?t('add'):t('out'),()=>{
    if(busy)return;
@@ -700,7 +808,7 @@ function showPage(p){
  if(p==='admin'&&!isAdmin())p='account';
  if(page!==p){$('cart').hidden=true;$('delivery').hidden=true;}
  page=p;
- for(const id of ['nav','hero','catalogNotice','heading','catalog','search','cartBtn'])$(id).hidden=p!=='buyer';
+ for(const id of ['nav','hero','catalogNotice','heading','catalog','search','cartBtn','businessPages'])$(id).hidden=p!=='buyer';
  $('catalogStatus').hidden=p!=='buyer'||(!catalogueError&&catalogueReady);
  $('history').hidden=p!=='buyer'||!user;
  for(const id of ['account','vendor','admin'])$(id).hidden=p!==id;
@@ -1072,6 +1180,26 @@ $('zoneForm').onsubmit=async e=>{
   resetZoneEditor();message('zoneAdminStatus',t('zoneSaved'));await refreshDeliveryZones();
  }catch(e){message('zoneAdminStatus',errorMessage(e),true);}finally{setBusy(false);}
 };
+// Phase 8 presentation helpers; no changes to database, auth, orders or payments.
+const normalizeBizText=s=>String(s||'').trim().replace(/\s+/g,' ');
+const bizEnglishDescriptions=new Map([["Baskets Duchini Polo Club beige et taupe, à lacets, avec empiècements effet suédé, logo latéral et semelle à motif alvéolé. Style décontracté et élégant. Pointure à confirmer avant la commande. Photo retouchée.","Beige and taupe Duchini Polo Club lace-up sneakers with suede-effect panels, a side logo and honeycomb-pattern sole. Casual, elegant style. Confirm shoe size before ordering. Edited photo."],["Baskets Lee Cooper pour homme, de couleur bleu nuit avec semelle blanche et détails camel. Un design moderne et élégant, idéal pour les sorties et promenades","Men’s Lee Cooper sneakers in midnight blue with a white sole and camel accents. A modern, elegant design for casual outings and walks."],["Découvrez la Sony PlayStation 5 avec son stockage SSD ultra-rapide de 825 Go. Profitez d’une expérience de jeu immersive, de graphismes haute définition et de temps de chargement réduits. Caractéristiques techniques : * Marque : Sony * Modèle : PlayStation 5 * Stockage : SSD 825 GB / 825 Go * Mémoire RAM : 16 Go GDDR6 * Résolution : jusqu’à 4K à 120 Hz selon le jeu * Technologie Ray Tracing * Manette compatible : DualSense sans fil * Connectivité : Wi-Fi","Sony PlayStation 5 with an ultra-fast 825 GB SSD, immersive gaming, high-definition graphics and reduced loading times. Specifications: Sony PlayStation 5; 825 GB SSD; 16 GB GDDR6 RAM; up to 4K at 120 Hz depending on the game; ray tracing; compatible with wireless DualSense controller; Wi-Fi."]].map(([fr,en])=>[normalizeBizText(fr),en]));
+function publicProductName(p){
+ if(lang!=='en')return p.name;
+ return new Map([['Duchini Polo Club beige','Duchini Polo Club – Beige'],['Basket Lee cooper','Lee Cooper Sneakers'],['SONY PLAYSTATION 5','Sony PlayStation 5']]).get(p.name)||p.name;
+}
+function publicDescription(p){
+ if(lang!=='en')return p.description;
+ return bizEnglishDescriptions.get(normalizeBizText(p.description))||p.description;
+}
+document.querySelectorAll('[data-biz-link]').forEach(a=>a.addEventListener('click',()=>showPage('buyer')));
+$('partnershipForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ if(!e.currentTarget.reportValidity())return;
+ const fields=[['bizName','bizNameInput'],['bizPerson','bizPersonInput'],['bizEmail','bizEmailInput'],['bizMarketChoice','bizMarketSelect'],['bizModel','bizModelSelect'],['bizMessage','bizMessageInput']];
+ const msg=['MVP MARKET — '+t('bizPartners'),...fields.map(([label,id])=>t(label)+': '+(id.endsWith('Select')?t($(id).value):$(id).value.trim()))].join('\n');
+ window.open('https://wa.me/971504895696?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');
+});
+
 updateStatic();showPage('buyer');
 if(db){
  db.auth.onAuthStateChange((_event,session)=>{
@@ -1155,3 +1283,4 @@ refreshProducts();refreshDeliveryZones();
 </script>
 </body>
 </html>
+
