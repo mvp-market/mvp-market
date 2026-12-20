@@ -640,7 +640,7 @@ const copy = {
  category:['Catégorie','Category'],photo:['Photo du produit (facultatif)','Product photo (optional)'],publish:['Publier le produit','Publish product'],myProducts:['Mes produits','My products'],
  manageOrders:['Gestion des commandes','Order management'],myOrders:['Mes commandes','My orders'],loading:['Chargement…','Loading…'],unavailable:['Catalogue indisponible','Catalogue unavailable'],
  none:['Aucun produit trouvé.','No products found.'],noOrders:['Aucune commande.','No orders.'],add:['Ajouter au panier','Add to cart'],out:['Rupture de stock','Out of stock'],
- stockLabel:['Stock','Stock'],emptyCart:['Votre panier est vide.','Your cart is empty.'],total:['Total','Total'],stockError:['Stock insuffisant : vérifiez votre panier.','Insufficient stock: check your cart.'],
+ inStock:['En stock','In stock'],stockLabel:['Stock','Stock'],emptyCart:['Votre panier est vide.','Your cart is empty.'],total:['Total','Total'],stockError:['Stock insuffisant : vérifiez votre panier.','Insufficient stock: check your cart.'],
  submitting:['Enregistrement…','Saving…'],orderSaved:['Commande enregistrée : ','Order recorded: '],orderMessage:['Merci de confirmer ma commande.','Please confirm my order.'],
  publishing:['Publication en cours…','Publishing…'],published:['Produit publié avec succès.','Product published successfully.'],imageError:['Image JPG, PNG ou WEBP de 5 Mo maximum.','JPG, PNG or WEBP image, maximum 5 MB.'],
  edit:['Modifier','Edit'],remove:['Retirer','Remove'],removeConfirm:['Retirer ce produit ?','Remove this product?'],newPrice:['Nouveau prix','New price'],newStock:['Nouveau stock','New stock'],
@@ -832,7 +832,7 @@ function renderCatalog(){
    const info=node('div',undefined,'info');
   info.append(node('span',catName(p.category),'muted'),node('h3',publicProductName(p)),node('span',money(p.price,p.country_code),'price'));
   if(p.description){const details=node('details',undefined,'product-desc');details.append(node('summary',t('productDetails')),node('p',publicDescription(p)));info.append(details);}
-  info.append(node('span',t('stockLabel')+' : '+p.stock,'muted'));
+  info.append(node('span',t(Number(p.stock)>0?'inStock':'out'),'muted'));
   const add=btn(Number(p.stock)>0?t('add'):t('out'),()=>{
    if(busy)return;
    if((basket[p.id]||0)>=Number(p.stock))return alert(t('stockError'));
