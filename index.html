@@ -455,6 +455,14 @@ footer p{margin:6px 0;color:#d5dfd5;font-size:13px}
 <section class="panel" id="admin" hidden>
 <h2 data-t="admin">Administration</h2>
 <p id="adminCountry" class="muted"></p>
+ <div class="shop-box" id="odsPanel" hidden>
+  <h3 data-t="odsHeading">ODS Fulfillment — UAE drafts</h3>
+  <p class="notice" data-t="odsNotice">Private drafts only. No product is published or made available to order.</p>
+  <label><span data-t="odsFile">Import ODS CSV files</span><input type="file" id="odsFiles" accept=".csv,text/csv" multiple></label>
+  <div class="shop-actions"><button type="button" id="odsRefresh" data-t="odsRefresh">Load saved drafts</button><button type="button" id="odsSave" data-t="odsSave" disabled>Save drafts</button></div>
+  <p id="odsStatus" role="status" class="status"></p>
+  <div id="odsRows"></div>
+ </div>
 <div class="shop-box">
 <h3 data-t="manageShops">Manage shops</h3>
 <button type="button" id="refreshAdmin" data-t="refresh">Refresh</button>
@@ -549,6 +557,7 @@ const ADMIN_UID = 'b537dae2-1b66-4d9d-a905-7c119f6b9c4d';
 const db = window.supabase?.createClient(DB_URL, DB_KEY);
 const $ = id => document.getElementById(id);
 const copy = {
+  odsHeading:["ODS Fulfillment — brouillons Émirats","ODS Fulfillment — UAE drafts"],odsNotice:["Brouillons privés uniquement. Aucun produit publié ni disponible à la commande.","Private drafts only. No product is published or made available to order."],odsFile:["Importer les CSV ODS","Import ODS CSV files"],odsRefresh:["Charger les brouillons enregistrés","Load saved drafts"],odsSave:["Enregistrer les brouillons","Save drafts"],
  sortBy:['Trier par','Sort by'],newest:['Nouveautés','Newest first'],priceLow:['Prix croissant','Price: low to high'],priceHigh:['Prix décroissant','Price: high to low'],maxPrice:['Prix maximum','Max price'],anyPrice:['Tous les prix','Any price'],favorites:['Favoris','Favorites'],saveFavorite:['Ajouter aux favoris','Save to favorites'],removeFavorite:['Retirer des favoris','Remove from favorites'],resetFilters:['Effacer les filtres','Clear filters'],resultCount:['produit(s)','product(s)'],noFavorites:['Aucun favori disponible pour ces filtres.','No saved products match these filters.'],
  dockHome:['Accueil','Home'],dockSearch:['Recherche','Search'],dockAccount:['Compte','Account'],productDetails:['Description','Product details'],
  bizAbout:["À propos","About us"],
@@ -759,6 +768,7 @@ function setBusy(state){
  for(const n of document.querySelectorAll('#orders form input,#orders form button,#adminOrders button'))n.disabled=state;
  renderDeliverySummary();
  $('logout').disabled=state;
+  odsRender();
 }
 function updateStatic(){
  document.documentElement.lang=lang;
@@ -1021,6 +1031,7 @@ function showPage(p){
  for(const id of ['account','vendor','admin'])$(id).hidden=p!==id;
  if(p!=='buyer')$('cart').hidden=true;
  for(const b of document.querySelectorAll('[data-role]'))b.classList.toggle('active',b.dataset.role===p);
+  odsRender();
 }
 async function refreshProducts(){
  const code=country,seq=++refreshSerial;
@@ -1431,7 +1442,135 @@ $('dockSearch').onclick=()=>{if(busy)return;dockBuyer();window.scrollTo({top:0,b
 $('dockCart').onclick=()=>{if(busy)return;dockBuyer();$('cartBtn').click();setDockActive('dockCart');};
 $('dockAccount').onclick=()=>{if(busy)return;document.querySelector('#roles [data-role="account"]').click();$('account').scrollIntoView({behavior:'smooth'});setDockActive('dockAccount');};
 
-$('bizMarketSelect').value=country==='AE'?'bizAe':'bizCm';
+// ODS Fulfillment — isolated, UAE-only, unpublished drafts.
+function parseOdsCsv(input) {
+  const rows=[]; let row=[],field='',quoted=false,closed=false;
+  const endField=()=>{row.push(field);field='';closed=false;};
+  const endRow=()=>{endField();if(row.some(v=>v.trim()))rows.push(row);row=[];};
+  input=String(input).replace(/^\uFEFF/,'');
+  for(let i=0;i<input.length;i++){
+    const c=input[i];
+    if(quoted){if(c==='"'){if(input[i+1]==='"'){field+='"';i++;}else{quoted=false;closed=true;}}else field+=c;continue;}
+    if(c===','){endField();continue;}
+    if(c==='\n'||c==='\r'){if(c==='\r'&&input[i+1]==='\n')i++;endRow();continue;}
+    if(c==='"'&&!field&&!closed){quoted=true;continue;}
+    if(closed||c==='"')throw Error('Invalid CSV quoting');
+    field+=c;
+  }
+  if(quoted)throw Error('Unclosed CSV quotation');
+  if(field||row.length||closed)endRow();
+  if(rows.length<2)throw Error('Empty ODS CSV');
+  const header=rows.shift().map(v=>v.trim());
+  const required=['Title','URL handle','Description','Vendor','SKU','Price','Product image URL'];
+  if(required.some(k=>!header.includes(k))||new Set(header).size!==header.length)throw Error('Unsupported ODS CSV columns');
+  const groups=new Map(),skus=new Set(),orphans=[];
+  const url=v=>{try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password?u.href:null;}catch{return null;}};
+  function amount(v){if(!/^\d+(?:\.\d{1,2})?$/.test(v))return null;const n=Math.round(Number(v)*100);return Number.isSafeInteger(n)&&n>=0&&n<=100000000?n:null;}
+  for(const fields of rows){
+    if(fields.length!==header.length)throw Error('Invalid column count');
+    const r=Object.fromEntries(header.map((h,i)=>[h,fields[i].trim()]));
+    if(!r['URL handle'])throw Error('Missing URL handle');
+    if(r.SKU){
+      const sku=r.SKU.toUpperCase();
+      if(!/^ODS-AE-[A-Z0-9-]+$/.test(sku)||r.Vendor.toLowerCase()!=='ods fulfillment'||!r.Title)throw Error('Only ODS UAE products are accepted');
+      if(groups.has(r['URL handle'])||skus.has(sku))throw Error('Duplicate SKU or multiple variants: '+sku);
+      const cost=amount(r['Cost per item']||r.Price);
+      if(cost===null||cost<=0)throw Error('Invalid supplier cost: '+sku);
+      // Never parse supplier HTML into the DOM; discard tags and render remaining text with textContent.
+      const description=r.Description.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+      let stock=null;
+      if(r['Inventory quantity']!==undefined&&r['Inventory quantity']!==''){
+        if(!/^\d+$/.test(r['Inventory quantity'])||!Number.isSafeInteger(Number(r['Inventory quantity']))||Number(r['Inventory quantity'])>2147483647)throw Error('Invalid stock: '+sku);
+        stock=Number(r['Inventory quantity']);
+      }
+      groups.set(r['URL handle'],{sku,name:r.Title,description,supplier_cost_fils:cost,reported_stock:stock,image_urls:[],country_code:'AE',currency:'AED',status:'draft',shipping_fils:null,return_fils:null,proposed_price_fils:null});
+      skus.add(sku);
+    }
+    const img=url(r['Product image URL']||'');
+    if(img)orphans.push([r['URL handle'],img]);
+  }
+  for(const [handle,img] of orphans){const p=groups.get(handle);if(!p)throw Error('Orphan image row');if(!p.image_urls.includes(img))p.image_urls.push(img);}
+  if(!groups.size)throw Error('No UAE ODS product found');
+  return [...groups.values()];
+}
+
+let odsRows=[],odsOwner=null,odsGeneration=0,odsLoading=false;
+const odsAllowed=()=>isAdmin()&&country==='AE';
+const odsText=(en,fr)=>lang==='en'?en:fr;
+function odsStatus(msg,error=false){message('odsStatus',msg,error);}
+function odsRender(){
+ const allowed=odsAllowed();
+ $('odsPanel').hidden=!allowed;
+ if(!allowed||odsOwner!==user?.id){
+  odsRows=[];odsOwner=allowed?user.id:null;odsGeneration++;odsLoading=false;$('odsFiles').value='';odsStatus('');
+ }
+ const root=$('odsRows');root.replaceChildren();
+ $('odsSave').disabled=!allowed||!odsRows.length||odsLoading||busy;
+ $('odsRefresh').disabled=!allowed||odsLoading||busy;
+ $('odsFiles').disabled=!allowed||odsLoading||busy;
+ if(!allowed)return;
+ const money=n=>n===null?'—':(n/100).toFixed(2)+' AED';
+ for(const p of odsRows){
+  const card=node('div',undefined,'shop-box');
+  card.append(node('strong',p.name),node('p',p.sku+' · AE · '+odsText('Draft','Brouillon'),'muted'),
+   node('p',odsText('Supplier cost: ','Coût fournisseur : ')+money(p.supplier_cost_fils)),
+   node('p',odsText('Reported stock: ','Stock déclaré : ')+(p.reported_stock??odsText('Unknown','Inconnu'))+' · '+p.image_urls.length+odsText(' image links',' liens photos'),'muted'),
+   node('p',p.description));
+  const margin=node('p',undefined,'price');
+  const updateMargin=()=>{margin.textContent=odsText('Estimated margin before advertising, taxes and returns: ','Marge estimée avant publicité, taxes et retours : ')+(p.proposed_price_fils===null||p.shipping_fils===null?'—':money(p.proposed_price_fils-p.supplier_cost_fils-p.shipping_fils));};
+  for(const [field,en,fr,min] of [['proposed_price_fils','Proposed price incl. delivery (AED)','Prix proposé livraison incluse (AED)',0.01],['shipping_fils','Supplier delivery fee (AED)','Frais de livraison fournisseur (AED)',0],['return_fils','Return fee (AED)','Frais de retour (AED)',0]]){
+   const label=node('label'),input=node('input');input.type='number';input.min=String(min);input.max='1000000';input.step='0.01';input.value=p[field]===null?'':(p[field]/100).toFixed(2);input.disabled=odsLoading||busy;
+   label.append(node('span',odsText(en,fr)),input);
+   input.oninput=()=>{const v=input.value;const n=Math.round(Number(v)*100);p[field]=v!==''&&input.checkValidity()&&Number.isSafeInteger(n)?n:null;updateMargin();};
+   card.append(label);
+  }
+  updateMargin();card.append(margin);root.append(card);
+ }
+}
+$('odsFiles').onchange=async e=>{
+ if(!odsAllowed()||odsLoading||busy)return;
+ const token=++odsGeneration,files=[...e.target.files];if(!files.length)return;
+ odsLoading=true;odsRender();
+ try{
+  if(files.length>20||files.some(f=>f.size>5*1024*1024))throw Error('Maximum 20 CSV files, 5 MB each');
+  const imported=new Map();
+  for(const file of files)for(const row of parseOdsCsv(await file.text())){
+   if(imported.has(row.sku))throw Error('Duplicate SKU: '+row.sku);
+   imported.set(row.sku,row);
+  }
+  if(imported.size>1000)throw Error('Maximum 1000 products per import');
+  if(token!==odsGeneration||!odsAllowed())return;
+  const merged=new Map(odsRows.map(p=>[p.sku,p]));
+  for(const row of imported.values()){const old=merged.get(row.sku);merged.set(row.sku,old?{...row,shipping_fils:old.shipping_fils,return_fils:old.return_fils,proposed_price_fils:old.proposed_price_fils}:row);}
+  odsRows=[...merged.values()];
+  odsStatus(imported.size+odsText(' product(s) prepared. Not saved yet.',' produit(s) préparé(s). Pas encore enregistré(s).'));
+ }catch(err){if(token===odsGeneration)odsStatus(String(err.message||err),true);}
+ finally{if(token===odsGeneration){odsLoading=false;$('odsFiles').value='';odsRender();}}
+};
+$('odsRefresh').onclick=async()=>{
+ if(!odsAllowed()||odsLoading||busy||!db)return;
+ if(odsRows.length&&!confirm(odsText('Replace the current preview with saved drafts?','Remplacer cet aperçu par les brouillons enregistrés ?')))return;
+ const token=++odsGeneration;odsLoading=true;odsRender();
+ try{
+  const {data,error}=await db.from('ods_product_drafts').select('*').eq('country_code','AE').order('sku').limit(1000);
+  if(error)throw error;if(token!==odsGeneration||!odsAllowed())return;
+  odsRows=(data||[]).filter(p=>p.status==='draft'&&p.currency==='AED');odsStatus(odsText('Saved drafts loaded.','Brouillons enregistrés chargés.'));
+ }catch(err){if(token===odsGeneration)odsStatus(errorMessage(err),true);}
+ finally{if(token===odsGeneration){odsLoading=false;odsRender();}}
+};
+$('odsSave').onclick=async()=>{
+ if(!odsAllowed()||odsLoading||busy||!db||!odsRows.length)return;
+ if(!confirm(odsText('Save these private drafts? Existing references will be updated; no sales will be enabled.','Enregistrer ces brouillons privés ? Les références existantes seront mises à jour, sans activer les ventes.')))return;
+ const token=++odsGeneration;odsLoading=true;odsRender();
+ try{
+  const payload=odsRows.map(({sku,name,description,image_urls,reported_stock,supplier_cost_fils,shipping_fils,return_fils,proposed_price_fils})=>({sku,name,description,image_urls,reported_stock,supplier_cost_fils,shipping_fils,return_fils,proposed_price_fils,country_code:'AE',currency:'AED',status:'draft',updated_at:new Date().toISOString()}));
+  const {error}=await db.from('ods_product_drafts').upsert(payload,{onConflict:'sku'});
+  if(error)throw error;if(token===odsGeneration&&odsAllowed())odsStatus(odsText('Private drafts saved. Nothing published.','Brouillons privés enregistrés. Rien de publié.'));
+ }catch(err){if(token===odsGeneration)odsStatus(errorMessage(err),true);}
+ finally{if(token===odsGeneration){odsLoading=false;odsRender();}}
+};
+
+ $('bizMarketSelect').value=country==='AE'?'bizAe':'bizCm';
 updateStatic();showPage('buyer');
 if(db){
  db.auth.onAuthStateChange((_event,session)=>{
