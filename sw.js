@@ -1,10 +1,11 @@
 'use strict';
 // Cache limité aux ressources publiques locales. Aucune donnée client ou Supabase.
-const CACHE = 'mvp-market-pwa-v7-1';
+const CACHE = 'mvp-market-pwa-v7-2-logo';
 const PREFIX = 'mvp-market-pwa-';
 const publicAssets = [
   './offline.html', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
-  './9AF6DD14-81F9-4DCD-BBF1-B599AC448D48.png'
+  './icon-192.png?v=logo-20261220', './icon-512.png?v=logo-20261220', './apple-touch-icon.png?v=logo-20261220',
+  './9AF6DD14-81F9-4DCD-BBF1-B599AC448D48.png', './9AF6DD14-81F9-4DCD-BBF1-B599AC448D48.png?v=logo-20261220'
 ].map(path => new URL(path, self.registration.scope).href);
 const offline = publicAssets[0];
 self.addEventListener('install', event => {

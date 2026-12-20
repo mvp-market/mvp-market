@@ -7,10 +7,10 @@
 <title>MVP MARKET – Online Shopping in Cameroon and the United Arab Emirates</title>
 <meta name="description" content="Discover MVP MARKET: fashion, beauty, electronics, home and sports in Cameroon and the United Arab Emirates. Browse the catalogue and shop online.">
 <meta name="google-site-verification" content="xWzAqydaNbTCWSoAlNy-i6TZVDWQ8iudtUMVEnmIx30" />
-<link rel="icon" type="image/png" href="9AF6DD14-81F9-4DCD-BBF1-B599AC448D48.png">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" href="9AF6DD14-81F9-4DCD-BBF1-B599AC448D48.png?v=logo-20261220">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=logo-20261220">
 <!-- Phase 7 — application web installable -->
-<link rel="manifest" href="./manifest.json">
+<link rel="manifest" href="./manifest.json?v=logo-20261220">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="MVP MARKET">
@@ -331,7 +331,7 @@ footer p{margin:6px 0;color:#d5dfd5;font-size:13px}
 <div class="language"><button id="en" class="active" type="button" aria-pressed="true">EN</button><button id="fr" type="button" aria-pressed="false">FR</button></div>
 </div>
 <div class="line">
-<div class="brand"><img src="9AF6DD14-81F9-4DCD-BBF1-B599AC448D48.png" alt="Logo MVP MARKET"><div><h1>MVP MARKET</h1><small data-t="slogan">Shop locally, sell globally.</small></div></div>
+<div class="brand"><img src="9AF6DD14-81F9-4DCD-BBF1-B599AC448D48.png?v=logo-20261220" alt="Logo MVP MARKET"><div><h1>MVP MARKET</h1><small data-t="slogan">Shop locally, sell globally.</small></div></div>
 <input id="search" data-ph="search" placeholder="Search for a product…" type="search" aria-label="Search / Rechercher">
 <button id="cartBtn" type="button">Cart (0)</button>
 </div>
@@ -357,7 +357,7 @@ footer p{margin:6px 0;color:#d5dfd5;font-size:13px}
 <p data-t="heroDesc">Discover our selection of fashion, sports, beauty and technology.</p>
 <div class="biz-hero-actions"><button id="discover" data-t="discover">Discover products</button><a href="#partners" data-biz-link data-t="bizPartners" class="biz-secondary">Become a partner</a></div>
 </div>
-<div id="heroVisual" class="hero-visual hero-fallback"><img id="heroPhoto" src="9AF6DD14-81F9-4DCD-BBF1-B599AC448D48.png" alt="Logo MVP MARKET"><div id="heroProduct" class="hero-product" hidden><span id="heroName"></span><span id="heroPrice"></span></div></div>
+<div id="heroVisual" class="hero-visual hero-fallback"><img id="heroPhoto" src="9AF6DD14-81F9-4DCD-BBF1-B599AC448D48.png?v=logo-20261220" alt="Logo MVP MARKET"><div id="heroProduct" class="hero-product" hidden><span id="heroName"></span><span id="heroPrice"></span></div></div>
 </section>
 <main>
 <p id="catalogNotice" class="notice" data-t="notice">Order online. Choose your city to calculate fees and select your payment method.</p>
@@ -1423,7 +1423,7 @@ $('partnershipForm').addEventListener('submit',e=>{
 });
 
 // Phase 9: presentation only; reads the existing approved product list.
-const fallbackHeroLogo='9AF6DD14-81F9-4DCD-BBF1-B599AC448D48.png';
+const fallbackHeroLogo='9AF6DD14-81F9-4DCD-BBF1-B599AC448D48.png?v=logo-20261220';
 function renderFeaturedProduct(){
  const p=catalogueReady&&!catalogueError?visibleProducts.find(x=>Number(x.stock)>0&&x.image_url&&/^https:\/\//i.test(x.image_url)):null;
  const visual=$('heroVisual'),image=$('heroPhoto'),label=$('heroProduct');
