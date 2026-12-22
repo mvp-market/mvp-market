@@ -640,7 +640,7 @@ const copy = {
  category:['Catégorie','Category'],photo:['Photo du produit (facultatif)','Product photo (optional)'],publish:['Publier le produit','Publish product'],myProducts:['Mes produits','My products'],
  manageOrders:['Gestion des commandes','Order management'],myOrders:['Mes commandes','My orders'],loading:['Chargement…','Loading…'],unavailable:['Catalogue indisponible','Catalogue unavailable'],
  none:['Aucun produit trouvé.','No products found.'],noOrders:['Aucune commande.','No orders.'],add:['Ajouter au panier','Add to cart'],out:['Rupture de stock','Out of stock'],
- inStock:['En stock','In stock'],stockLabel:['Stock','Stock'],emptyCart:['Votre panier est vide.','Your cart is empty.'],total:['Total','Total'],stockError:['Stock insuffisant : vérifiez votre panier.','Insufficient stock: check your cart.'],
+ inStock:['En stock','In stock'],onOrder:['Sur commande · disponibilité à confirmer','Available to order · availability to be confirmed'],colour:['Couleur','Colour'],orderLimit:['Maximum 100 articles par couleur et par commande.','Maximum 100 items per colour per order.'],stockLabel:['Stock','Stock'],emptyCart:['Votre panier est vide.','Your cart is empty.'],total:['Total','Total'],stockError:['Stock insuffisant : vérifiez votre panier.','Insufficient stock: check your cart.'],
  submitting:['Enregistrement…','Saving…'],orderSaved:['Commande enregistrée : ','Order recorded: '],orderMessage:['Merci de confirmer ma commande.','Please confirm my order.'],
  publishing:['Publication en cours…','Publishing…'],published:['Produit publié avec succès.','Product published successfully.'],imageError:['Image JPG, PNG ou WEBP de 5 Mo maximum.','JPG, PNG or WEBP image, maximum 5 MB.'],
  edit:['Modifier','Edit'],remove:['Retirer','Remove'],removeConfirm:['Retirer ce produit ?','Remove this product?'],newPrice:['Nouveau prix','New price'],newStock:['Nouveau stock','New stock'],
@@ -806,6 +806,15 @@ function updatePaymentHelp(){
 }
 $('payment').onchange=updatePaymentHelp;
 function updateNav(){for(const b of $('nav').querySelectorAll('button'))b.classList.toggle('active',b.dataset.cat===category);}
+const curvPrefix='Curv Lifestyle Tote Bag – ';
+const curvColours=new Map([["Vert olive","Olive green"],["Rose fuchsia","Fuchsia pink"],["Vert pétrole","Deep teal"],["Bleu royal","Royal blue"],["Rose et bordeaux","Pink and burgundy"],["Orange","Orange"],["Lavande","Lavender"],["Bleu turquoise","Turquoise blue"],["Violet","Purple"],["Marron","Brown"]]);
+const curvSelections=new Map();
+const isCurv=p=>p.seller_id===ADMIN_UID&&p.name.startsWith(curvPrefix)&&curvColours.has(p.name.slice(curvPrefix.length));
+const curvColour=p=>p.name.slice(curvPrefix.length);
+const onOrder=p=>p.stock===null;
+const productLimit=p=>onOrder(p)?100:Number(p.stock);
+const quantityError=p=>t(onOrder(p)?'orderLimit':'stockError');
+const productAvailable=p=>productLimit(p)>0;
 function renderCatalog(){
  renderFeaturedProduct();
  const root=$('catalog');root.replaceChildren();updateCatalogControls();$('catalogCount').textContent='';
@@ -816,8 +825,10 @@ function renderCatalog(){
  const raw=$('maxPrice').value,limit=raw===''?null:Number(raw);
  const maxPrice=limit!==null&&Number.isFinite(limit)&&limit>=0?limit:null;
  const matches=catalogueMatches(visibleProducts,{search:$('search').value,category,favoritesOnly,favorites,maxPrice,sort:$('sortProducts').value,catName,productName:publicProductName,description:publicDescription});
- $('catalogCount').textContent=matches.length+' '+t('resultCount');
- for(const p of matches){
+ const curvMatches=matches.filter(isCurv);
+ const displayed=matches.filter((p,i)=>!isCurv(p)||i===matches.findIndex(isCurv)).map(p=>isCurv(p)?curvMatches.find(x=>x.id===curvSelections.get(country))||p:p);
+ $('catalogCount').textContent=displayed.length+' '+t('resultCount');
+ for(const p of displayed){
   const d=node('article',undefined,'product');
   if(p.image_url&&/^https:\/\//i.test(p.image_url)){const im=node('img',undefined,'photo');im.alt=p.name||t('imageAlt');im.loading='lazy';im.referrerPolicy='no-referrer';im.onerror=()=>im.replaceWith(node('div','📦','photo'));im.src=p.image_url;d.append(im);}else d.append(node('div','📦','photo'));
    const favorite=btn('',()=>{
@@ -830,14 +841,22 @@ function renderCatalog(){
    function setFavoriteState(){const saved=favorites.has(p.id);favorite.textContent=saved?'♥':'♡';favorite.classList.toggle('active',saved);favorite.setAttribute('aria-pressed',String(saved));favorite.setAttribute('aria-label',(saved?t('removeFavorite'):t('saveFavorite'))+': '+publicProductName(p));}
    setFavoriteState();d.append(favorite);
    const info=node('div',undefined,'info');
-  info.append(node('span',catName(p.category),'muted'),node('h3',publicProductName(p)),node('span',money(p.price,p.country_code),'price'));
+  info.append(node('span',catName(p.category),'muted'),node('h3',isCurv(p)?(lang==='en'?'Curv Lifestyle Tote Bag':'Sac cabas Curv Lifestyle'):publicProductName(p)),node('span',money(p.price,p.country_code),'price'));
+  if(isCurv(p)){
+    const label=node('label',t('colour')+' : ','muted'), select=node('select');
+    select.id='curvColourSelect';select.setAttribute('aria-label',t('colour'));
+    for(const variant of curvMatches){const c=curvColour(variant);select.append(option(lang==='en'?curvColours.get(c):c,variant.id));}
+    select.value=p.id;
+    select.onchange=()=>{curvSelections.set(country,select.value);renderCatalog();$('curvColourSelect')?.focus();};
+    label.append(select);info.append(label);
+  }
   if(p.description){const details=node('details',undefined,'product-desc');details.append(node('summary',t('productDetails')),node('p',publicDescription(p)));info.append(details);}
-  info.append(node('span',t(Number(p.stock)>0?'inStock':'out'),'muted'));
-  const add=btn(Number(p.stock)>0?t('add'):t('out'),()=>{
+  info.append(node('span',t(onOrder(p)?'onOrder':productAvailable(p)?'inStock':'out'),'muted'));
+  const add=btn(productAvailable(p)?t('add'):t('out'),()=>{
    if(busy)return;
-   if((basket[p.id]||0)>=Number(p.stock))return alert(t('stockError'));
+   if((basket[p.id]||0)>=productLimit(p))return alert(quantityError(p));
    basket[p.id]=(basket[p.id]||0)+1;storeBasket();renderCart();
-  });add.disabled=Number(p.stock)<=0;info.append(add);d.append(info);root.append(d);
+  });add.disabled=!productAvailable(p);info.append(add);d.append(info);root.append(d);
  }
  if(!root.children.length)root.append(node('p',t(favoritesOnly?'noFavorites':'none')));
 }
@@ -850,12 +869,12 @@ function renderCart(){
  for(const p of validLines()){
   const q=basket[p.id];count+=q;total+=q*Number(p.price);
   const row=node('div',undefined,'item');
-  const label=node('span',p.name+' × '+q+' — '+money(q*Number(p.price)));
-  if(q>Number(p.stock))label.append(node('p',t('stockError'),'error'));
+  const label=node('span',publicProductName(p)+' × '+q+' — '+money(q*Number(p.price)));
+  if(q>productLimit(p))label.append(node('p',quantityError(p),'error'));
   const buttons=node('div',undefined,'buttons');
   const minus=btn('−',()=>{if(busy)return;if(--basket[p.id]<=0)delete basket[p.id];storeBasket();renderCart();});
-  const plus=btn('+',()=>{if(busy)return;if((basket[p.id]||0)>=Number(p.stock))return alert(t('stockError'));basket[p.id]++;storeBasket();renderCart();});
-  minus.setAttribute('aria-label','Remove one');plus.setAttribute('aria-label','Add one');plus.disabled=q>=Number(p.stock);
+  const plus=btn('+',()=>{if(busy)return;if((basket[p.id]||0)>=productLimit(p))return alert(quantityError(p));basket[p.id]++;storeBasket();renderCart();});
+  minus.setAttribute('aria-label','Remove one');plus.setAttribute('aria-label','Add one');plus.disabled=q>=productLimit(p);
   buttons.append(minus,plus);row.append(label,buttons);$('items').append(row);
  }
  if(catalogueReady){
@@ -873,17 +892,19 @@ function renderInventory(){
  const list=products.filter(p=>p.seller_id===user.id);
  for(const p of list){
   const row=node('div',undefined,'item');
-  const label=node('span',p.name+' · '+money(p.price,p.country_code)+' · '+t('stockLabel')+' '+p.stock);
-  if(p.shared_stock_id)label.append(node('small',lang==='en'?'Shared stock CM / AE':'Stock commun CM / AE','muted'));
+  const label=node('span',publicProductName(p)+' · '+money(p.price,p.country_code)+' · '+(onOrder(p)?t('onOrder'):t('stockLabel')+' '+p.stock));
+  if(p.shared_stock_id)label.append(node('small',onOrder(p)?(lang==='en'?'Shared listing CM / AE':'Fiche commune CM / AE'):(lang==='en'?'Shared stock CM / AE':'Stock commun CM / AE'),'muted'));
   row.append(label);
   const buttons=node('div',undefined,'buttons');
   buttons.append(btn(t('edit'),async()=>{
    if(!canPublish()||busy)return;
-   const price=prompt(t('newPrice')+' ('+marketData[country].currency+')',p.price),stock=prompt(t('newStock'),p.stock);
-   if(price===null||stock===null)return;
-   if(!price.trim()||!stock.trim()||!Number.isSafeInteger(+price)||+price<1||+price>100000000||!Number.isSafeInteger(+stock)||+stock<0||+stock>100000)return alert(t('invalid'));
+   const price=prompt(t('newPrice')+' ('+marketData[country].currency+')',p.price);
+   if(price===null)return;
+   const stock=onOrder(p)?null:prompt(t('newStock'),p.stock);
+   if(!onOrder(p)&&stock===null)return;
+   if(!price.trim()||!Number.isSafeInteger(+price)||+price<1||+price>100000000||(!onOrder(p)&&(!stock.trim()||!Number.isSafeInteger(+stock)||+stock<0||+stock>100000)))return alert(t('invalid'));
    setBusy(true);try{
-    const {error}=await db.from('products').update({price:+price,stock:+stock}).eq('id',p.id).eq('country_code',p.country_code).eq('seller_id',user.id).select('id').single();
+    const {error}=await db.from('products').update(onOrder(p)?{price:+price}:{price:+price,stock:+stock}).eq('id',p.id).eq('country_code',p.country_code).eq('seller_id',user.id).select('id').single();
     if(error)throw error;await refreshProducts();
    }catch(e){message('status',errorMessage(e),true);}finally{setBusy(false);}
   }),btn(t('remove'),async()=>{
@@ -1090,7 +1111,7 @@ $('checkout').onclick=()=>{
  if(busy||!catalogueReady)return;
  if(!currentQuote())return alert(t('chooseCityFirst'));
  if(!validLines().length)return alert(t('emptyCart'));
- if(validLines().some(p=>basket[p.id]>Number(p.stock)))return alert(t('stockError'));
+ {const invalid=validLines().find(p=>basket[p.id]>productLimit(p));if(invalid)return alert(quantityError(invalid));}
  $('delivery').hidden=false;$('orderWhatsApp').hidden=true;message('checkoutStatus','');
 };
 $('delivery').onsubmit=async e=>{
@@ -1101,7 +1122,7 @@ $('delivery').onsubmit=async e=>{
  if(!Number.isSafeInteger(quote.total)||quote.subtotal<=0)return message('checkoutStatus',t('quoteInvalid'),true);
  const items=Object.fromEntries(validLines().map(p=>[p.id,basket[p.id]]));
  if(!Object.keys(items).length)return alert(t('emptyCart'));
- if(validLines().some(p=>basket[p.id]>Number(p.stock)))return alert(t('stockError'));
+ {const invalid=validLines().find(p=>basket[p.id]>productLimit(p));if(invalid)return alert(quantityError(invalid));}
  const f=new FormData(e.target),payment=$('payment').value,code=country;
  if(!marketData[code].pay.includes(payment))return alert(t('invalid'));
  setBusy(true);message('checkoutStatus',t('submitting'));
@@ -1406,10 +1427,12 @@ $('zoneForm').onsubmit=async e=>{
 const normalizeBizText=s=>String(s||'').replace(/[\s*]+/g,'').normalize('NFC');
 const bizEnglishDescriptions=new Map([["Baskets Duchini Polo Club beige et taupe, à lacets, avec empiècements effet suédé, logo latéral et semelle à motif alvéolé. Style décontracté et élégant. Pointure à confirmer avant la commande. Photo retouchée.","Beige and taupe Duchini Polo Club lace-up sneakers with suede-effect panels, a side logo and honeycomb-pattern sole. Casual, elegant style. Confirm shoe size before ordering. Edited photo."],["Baskets Lee Cooper pour homme, de couleur bleu nuit avec semelle blanche et détails camel. Un design moderne et élégant, idéal pour les sorties et promenades","Men’s Lee Cooper sneakers in midnight blue with a white sole and camel accents. A modern, elegant design for casual outings and walks."],["Découvrez la Sony PlayStation 5 avec son stockage SSD ultra-rapide de 825 Go. Profitez d’une expérience de jeu immersive, de graphismes haute définition et de temps de chargement réduits. Caractéristiques techniques : * Marque : Sony * Modèle : PlayStation 5 * Stockage : SSD 825 GB / 825 Go * Mémoire RAM : 16 Go GDDR6 * Résolution : jusqu’à 4K à 120 Hz selon le jeu * Technologie Ray Tracing * Manette compatible : DualSense sans fil * Connectivité : Wi-Fi","Sony PlayStation 5 with an ultra-fast 825 GB SSD, immersive gaming, high-definition graphics and reduced loading times. Specifications: Sony PlayStation 5; 825 GB SSD; 16 GB GDDR6 RAM; up to 4K at 120 Hz depending on the game; ray tracing; compatible with wireless DualSense controller; Wi-Fi."]].map(([fr,en])=>[normalizeBizText(fr),en]));
 function publicProductName(p){
+ if(isCurv(p)){const c=curvColour(p);return (lang==='en'?'Curv Lifestyle Tote Bag – ':'Sac cabas Curv Lifestyle – ')+(lang==='en'?curvColours.get(c):c);}
  if(lang!=='en')return p.name;
  return new Map([['Duchini Polo Club beige','Duchini Polo Club – Beige'],['Basket Lee cooper','Lee Cooper Sneakers'],['SONY PLAYSTATION 5','Sony PlayStation 5']]).get(p.name)||p.name;
 }
 function publicDescription(p){
+ if(isCurv(p))return lang==='en'?'Roomy Curv tote bag with double handles, suited to everyday outings, shopping and travel. Availability and delivery date to be confirmed after ordering.':p.description;
  if(lang!=='en')return p.description;
  return bizEnglishDescriptions.get(normalizeBizText(p.description))||p.description;
 }
@@ -1425,7 +1448,7 @@ $('partnershipForm').addEventListener('submit',e=>{
 // Phase 9: presentation only; reads the existing approved product list.
 const fallbackHeroLogo='9AF6DD14-81F9-4DCD-BBF1-B599AC448D48.png?v=logo-20261220';
 function renderFeaturedProduct(){
- const p=catalogueReady&&!catalogueError?visibleProducts.find(x=>Number(x.stock)>0&&x.image_url&&/^https:\/\//i.test(x.image_url)):null;
+ const p=catalogueReady&&!catalogueError?visibleProducts.find(x=>productAvailable(x)&&x.image_url&&/^https:\/\//i.test(x.image_url)):null;
  const visual=$('heroVisual'),image=$('heroPhoto'),label=$('heroProduct');
  if(!p){visual.classList.add('hero-fallback');label.hidden=true;if(image.getAttribute('src')!==fallbackHeroLogo){image.onerror=null;image.src=fallbackHeroLogo;}image.alt='Logo MVP MARKET';return;}
  visual.classList.remove('hero-fallback');label.hidden=false;$('heroName').textContent=publicProductName(p);$('heroPrice').textContent=money(p.price,p.country_code);
